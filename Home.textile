@@ -1,0 +1,8 @@
+
+h1. LÖVE tile tutorial
+
+Welcome!
+
+The objective of this tutorial is teaching you how to use "LÖVE":http://love2d.org to create a tile-based level with a moving character, collisions and scrolling.
+
+
