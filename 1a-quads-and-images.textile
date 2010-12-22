@@ -168,4 +168,5 @@ Our next step will be to streamline those lines so drawing tiles isn't so painfu
 h1. Exercises
 
 # Make a cross replacing 4 GrassQuads by BoxQuads
-# C0reating a new Quad called Flowers, pointing to the tile with flowers inside countryside.png . Replace 1 of the grass quads on love.draw with a flower quad.
+# Create a new Quad called Flowers, pointing to the tile with flowers inside countryside.png . Replace 1 of the grass quads on love.draw with a flower quad.
+# Create a new Quad called BoxTop, pointing to the remaining tile. Put some BoxTops just above one or two Boxes.
