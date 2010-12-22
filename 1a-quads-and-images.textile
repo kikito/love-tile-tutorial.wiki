@@ -4,8 +4,8 @@ h2. Assumptions
 
 This tutorial assumes that you know how what main.lua is, and how love.load and love.draw work.
 
-* For main.lua, see [[http://love2d.org/wiki/Getting_Started | the getting started page]]
-* For love.load and love.draw, see [[http://love2d.org/wiki/Tutorial:Callback_Functions | the callbacks tutorial]]
+* For main.lua, see the [[LÖVE getting started page | http://love2d.org/wiki/Getting_Started ]]
+* For love.load and love.draw, see [[the LÖVE callbacks tutorial | http://love2d.org/wiki/Tutorial:Callback_Functions]]
 
 It also assumes that you know a little bit of Lua; at least what do Lua comments look like.
 
@@ -31,7 +31,7 @@ end
 
 h2. Images
 
-LÖVE is able to load and display any of the usual types of [[http://love2d.org/wiki/Image | images]] (png, jpg, gif, etc) on the screen.
+LÖVE is able to load and display any of the usual types of [[images | http://love2d.org/wiki/Image]] (png, jpg, gif, etc) on the screen.
 
 For games, I recommend using the .png format, since it is:
 * loss-ness, meaning that all your pixels will be respected, as opposed to jpg, for example.
@@ -41,7 +41,7 @@ On this tutorial we'll use a very small tileset containing only 4 tiles. This ti
 
 [[images/countryside.png]]
 
-In LÖVE, images are loaded with [[http://love2d.org/wiki/love.graphics.newImage | love.graphics.newImage]]. Then they have to be assigned to a variable (more about that in a minute) before they are drawn to the screen with [[http://love2d.org/wiki/love.graphics.draw | love.graphics.draw]].
+In LÖVE, images are loaded with [[love.graphics.newImage | http://love2d.org/wiki/love.graphics.newImage]]. Then they have to be assigned to a variable (more about that in a minute) before they are drawn to the screen with [[love.graphics.draw | http://love2d.org/wiki/love.graphics.draw]].
 
 h3. Power of two
 
@@ -73,13 +73,13 @@ function love.load()
 end
 ```
 
-If you are using a semi-decent image editor (I use [[http://thegimp.org | gimp]], even if its interface is a mess) then you will probably be able to configure it so it shows a grid to help you see the tile boundaries.
+If you are using a semi-decent image editor (I use [[gimp | http://www.gimp.org]], even if its interface is a mess) then you will probably be able to configure it so it shows a grid to help you see the tile boundaries.
 
 For now these separations exist only conceptually. Let's tell about them to LÖVE.
 
 h2. Quads
 
-Quads are the way we tell LÖVE that an image has tiles inside it. They are created using [[http://love2d.org/wiki/love.graphics.newQuad | love.graphics.newQuad]]
+Quads are the way we tell LÖVE that an image has tiles inside it. They are created using [[love.graphics.newQuad | http://love2d.org/wiki/love.graphics.newQuad]]
 
 We'll need to create one Quad for every tile inside our tileset.
 
@@ -138,7 +138,7 @@ In order to create a quad, you need 6 parameters:
 
 h1. Drawing
 
-After loading the quads, we can draw them using [[http://love2d.org/wiki/love.graphics.drawq | love.graphics.drawq]].
+After loading the quads, we can draw them using [[love.graphics.drawq | http://love2d.org/wiki/love.graphics.drawq]].
 
 love.graphics.drawq takes 4 parameters:
 * The first one is the tileset
