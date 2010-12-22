@@ -20,15 +20,385 @@ This code is usually called "Copy-paste code". It is a bad way of doing things b
 
 When you see code that repeats itself a lot, there's probably a way of writing it using tables and/or loops. That's what we're going to do on this step.
 
+h3(#dry). DRY
+
 There's a programming rule called [[Don't Repeat Yourself|http://en.wikipedia.org/wiki/Don%27t_repeat_yourself]], or DRY, that specifically targets this kind of code. When you transform Copy-paste code into non-repetitive code, you can say that your code has been DRYed, or that your code is dry. 
 
-h2.  Numbers to tiles
+h2.  Assigning numbers to tiles
 
 On this example we'll be using the 4 tiles we had on the previous one:
 
 [[images/countryside-with-labels.png|align=center|width=128px|height=128px]]
 
-But on this case we'll assign numbers to those tiles: Grass will be 0, Box will be 1, Boxtop will be 2, and Flowers will be 3:
+On this step, we'll use numbers to represent each type of tile. Grass will be represented by a number 1, Box by 2, Flowers by 3 and Boxtop by 4:
+
+[[images/countryside-with-numbers.png|align=center|width=128px|height=128px]]
+
+h2. Basic table usage
+
+I'm going to take a brief detour here to talk about basic table usage in Lua. Feel free to skip to [[#the-quads-table|next section]] if you already know about this stuff.
+
+h3. Table creation
+
+Tables in lua are created using @{@ and @}@ . You can create an empty table and assign it to a global variable like this:
+
+```lua
+function love.load()
+  MyGlobalTable = {}
+end
+```
+
+h3. Table filling & accessing with numbers
+
+You can insert elements on a table in several ways. The simplest one to understand is the one that uses @[@ and @]@ to index the table.
+
+For example, this will store the string @'My first table element'@ into @MyGlobalTable@, in position 1:
+
+```lua
+function love.load()
+  MyGlobalTable = {}
+  MyGlobalTable[1] = 'My first element'
+end
+```
+You can then retrieve the element using the same notation. The following example retrieves the text from @MyGlobalTable[1]@ and prints it on the screen:
+
+```lua
+function love.load()
+  MyGlobalTable = {}
+  MyGlobalTable[1] = 'My first element'
+end
+function love.draw()
+  love.graphics.print(MyGlobalTable[1],100,100) -- prints 'My first element' on 100,100
+end
+```
+
+You can add more items in positions 2, 3, etc.
+
+```lua
+function love.load()
+  MyGlobalTable = {}
+  MyGlobalTable[1] = 'My first element'
+  MyGlobalTable[2] = 'My second element'
+end
+```
+
+h3. Shortcut syntax
+
+Creating an empty table and storing stuff in positions 1,2,3, etc is so common that there's a shortcut syntax just for that. The following does exactly the same thing as the previous 5 lines:
+
+```lua
+function love.load()
+  MyGlobalTable = { 'My first element', 'My second element' }
+end
+```
+
+You can reference the values inside the table exactly as before:
+```lua
+function love.draw()
+  love.graphics.print(MyGlobalTable[1],100,100) -- prints 'My first element' on 100,100
+  love.graphics.print(MyGlobalTable[2],100,200) -- prints 'My second element' on 200,100
+end
+```
+
+h2(#the-quads-table). The Quads table
+
+On the previous code we've been storing strings on a table. But we can store pretty much anything on a table. Even LÖVE-created stuff, like quads and images, can be stored there.
+
+We'll now create a global table called Quads. That table will contain 4 quads, in positions 1,2,3 and 4.
+
+```lua
+  -- Inside love.load, right after calculating tilesetW and tilesetH:
+
+  Quads = {
+    love.graphics.newQuad(0,   0, TileW, TileH, tilesetW, tilesetH), -- 1 = grass
+    love.graphics.newQuad(32,  0, TileW, TileH, tilesetW, tilesetH), -- 2 = box
+    love.graphics.newQuad(0,  32, TileW, TileH, tilesetW, tilesetH), -- 3 = flowers
+    love.graphics.newQuad(32, 32, TileW, TileH, tilesetW, tilesetH)  -- 4 = boxtop
+  }
+```
+
+We are using the shortcut notation there. That code is equivalent to this one:
+```lua
+  Quads = {}
+  Quads[1] = love.graphics.newQuad(0,   0, TileW, TileH, tilesetW, tilesetH) -- 1 = grass
+  Quads[2] = love.graphics.newQuad(32,  0, TileW, TileH, tilesetW, tilesetH) -- 2 = box
+  Quads[3] = love.graphics.newQuad(0,  32, TileW, TileH, tilesetW, tilesetH) -- 3 = flowers
+  Quads[4] = love.graphics.newQuad(32, 32, TileW, TileH, tilesetW, tilesetH) -- 4 = boxtop
+```
+
+Now we can reference the grass quad as Quad[1], and the flowers quad as Quad[3].
+
+
+h2. Subtables
+
+I've mentioned before that you can store pretty much anyting inside a table. If you have an inquisitive mind, you might have asked yourself "Can I put tables inside tables?"
+
+And yes, you can. It's in fact a very useful thing to do. Here's how you do that:
+
+```lua
+function love.load()
+  MyGlobalTable = {}
+  MyGlobalTable[1] = {}
+end
+```
+
+Now @MyGlobalTable[1]@ is also a table - we can say it is a _subtable_ of @MyGlobalTable@. You can add stuff inside it like this:
+
+```lua
+function love.load()
+  MyGlobalTable = {}
+  MyGlobalTable[1] = {}
+  MyGlobalTable[1][1] = 'Stuff inside a sub-table'
+  MyGlobalTable[1][2] = 'More stuff inside a sub-table'
+end
+```
+
+The shortcut syntax also works for subtables. This is equivalent to all the lines above:
+
+```lua
+function love.load()
+  MyGlobalTable = { { 'Stuff inside a sub-table', 'More stuff inside a sub-table' } }
+end
+```
+
+And you can add more than one subtable, of course:
+```lua
+function love.load()
+  MyGlobalTable = { 
+    { 'Stuff inside a sub-table', 'More stuff inside a sub-table' },
+    { 'Stuff inside the second sub-table', 'Even more stuff' }
+  }
+end
+```
+
+h2. The TileTable table
+
+We'll now proceed to create a table that stores, in rows and columns, what quad do we want to store on each tile in our map.
+
+Let's say that we wanted to represent what we had on the previous step:
+
+[[images/1a-screenshot.png|align=center]]
+
+Now we can do that using a table with subtables, like so:
+
+```lua
+TileTable = {
+  { 1,1,1 },
+  { 1,2,1 },
+  { 1,1,1 }
+}
+```
+
+We now need a way to draw it on the screen. And for that, we need loops.
+
+h2. Loops
+
+On this section I'll be explaining loops a bit. Feel free to skip it if you know about them.
+
+h3. The numeric @for@
+
+Let's say you have a 1-dimensional table (that means a table without subtables) with some strings inside it on a variable called @Messages@. And you want to print the strings on the screen. If you knew that the table had exactly 6 strings, you could do this:
+
+```lua
+function love.draw()
+  love.graphics.draw(Messages[1], 100, 50)
+  love.graphics.draw(Messages[2], 100, 100)
+  love.graphics.draw(Messages[3], 100, 150)
+  love.graphics.draw(Messages[4], 100, 250)
+  love.graphics.draw(Messages[5], 100, 300)
+  love.graphics.draw(Messages[6], 100, 350)
+end
+```
+
+But that code isn't very [[DRY|#dry]]. In order to take repetition out of it, we can use a @for@ loop. It would look like this:
+
+```lua
+function love.draw()
+  for i=1,6 do
+    love.graphics.draw(Messages[i], 100, 50 * i)
+  end
+end
+```
+
+Let's analyze the two interesting lines there:
+```lua
+  for i=1,6 do
+```
+
+What that line is doing is creating a local variable called @i@. The first number there (1) is the initial value that @i@ will have. The second number (6) is the loop's _limit_ (see below).
+
+
+```lua
+    love.graphics.draw(Messages[i], 100, 50 * i)
+end
+```
+
+This (the code between a loop's @do@ and its @end@) is also called the loop's _body_ . On this case, it is a single line, but it could be more than one. It's using @i@ to reference a different message each time, as well as calculating a different @y@ coordinate for each print.
+
+What a loop does is:
+# Initialize the local variable with the first value (1, in our case)
+# Execute the body of the loop.
+# Increase the value of i (by default it increases it in 1, but it is possible to specify a different _step_)
+# If @i@ is greater than @limit@ (6, in our case) then the loop ends. Otherwise, go back to step 2.
+
+In other words, loops repeat their bodies, increasing the value of their local variable, until it reaches the limit. Each of those repetitions is usually called an _iteration_.
+
+h3. Tables with variable length - the @#@ operator
+
+The code above worked only if you knew that the @Messages@ table had 6 messages exactly. What if sometimes it has more than 6? Or less? How do you adjust the @limit@ so it matches the table length?
+
+Lua has an operator that returns the length of a table - it's the @#@ character. It precedes tables, just like the minus operator for making a negative number. It returns the number of elements that a table has[1]. 
+
+So you just have use the @#@ operator on the previous loop:
+
+```lua
+function love.draw()
+  for i=1,#Messages do
+    love.graphics.draw(Messages[i], 100, 50 * i)
+  end
+end
+```
+
+h3. Nested loops
+
+What happens if you want to parse a table made of tables? Like the one we created previously:
+
+```lua
+function love.load()
+  MyGlobalTable = { 
+    { 'Stuff inside a sub-table', 'More stuff inside a sub-table' },
+    { 'Stuff inside the second sub-table', 'Even more stuff' }
+  }
+end
+```
+
+Well, you use _nested loops_. Nested loops are loops inside the body of other loops. Like this:
+
+```lua
+function love.draw()
+  for i=1,#MyGlobalTable do
+    local subtable = MyGlobalTable[i]
+    for j=1,#subtable do   -- nested loop!
+      love.graphics.draw(subtable[j], 100 * i, 50 * j)
+    end
+  end
+end
+```
+Note that we use two variables here, called @i@ and @j@, one for each nesting level.
+
+
+h2. Drawing the table
+
+Now we know all we need. @TileTable@ is a table of tables, so in order to draw it properly we'll need a nested loop.
+
+Here it is:
+
+```lua
+function love.draw()
+  for y=1, #TileTable do
+    local row = TileTable[y]
+    for x=1, #row do
+      local number = row[x]
+      love.graphics.drawq(Tileset, Quads[number], (x-1)*TileW, (y-1)*TileH)
+    end
+  end
+end
+```
+
+We're just usig two nested loops, with local variables called @x@ and @y@. We use them to calculate the @number@ of the tile that we have to draw, as well as its coordinates on the screen. We obtain the quad defined with by @number@, and draw it on the screen.
+
+
+h3. Going big
+
+The good thing is that we can now replace @TileTable@ with something much bigger, and it will work just the same!
+
+```lua
+TileTable = {
+  { 4,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,4 },
+  { 4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,1,4 },
+  { 4,1,3,1,1,1,1,1,1,1,1,1,1,1,1,3,1,1,1,1,1,1,1,1,4 },
+  { 4,1,1,1,1,1,1,1,2,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,4 },
+  { 4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,4 },
+  { 4,1,1,4,1,1,1,1,1,2,2,1,1,4,1,1,1,4,1,4,2,2,1,1,4 },
+  { 4,1,1,4,1,1,1,1,4,3,3,4,1,2,1,1,1,2,1,4,1,1,1,1,4 },
+  { 4,1,1,4,1,1,1,1,4,3,3,4,1,1,4,1,4,1,1,4,2,2,1,1,4 },
+  { 4,1,1,4,1,1,1,1,4,3,3,4,1,1,2,1,2,1,1,4,1,1,1,1,4 },           
+  { 4,1,1,4,1,1,1,1,2,3,3,2,1,1,1,4,1,1,1,4,1,1,1,1,4 },
+  { 4,1,1,2,2,2,2,1,1,2,2,1,1,1,1,2,1,3,1,2,2,2,1,1,4 },
+  { 4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,4 },
+  { 4,1,1,1,1,1,1,1,1,2,1,1,1,1,2,2,4,1,1,1,1,1,1,1,4 },
+  { 4,1,1,1,1,1,1,1,4,3,4,1,1,1,1,1,2,1,1,1,1,1,1,1,4 },
+  { 4,1,1,3,1,1,1,1,2,3,2,1,1,1,1,2,1,1,1,1,1,1,1,1,4 },
+  { 4,1,1,1,1,1,1,1,1,2,1,1,2,1,2,1,1,1,1,1,1,1,3,1,4 },
+  { 4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,4 },
+  { 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2 }
+}
+```
+
+This will give you:
+
+[[images/1b-screenshot.png|align=center]]
+
+Now imagine doing that with the code we had on the first step. Huge improvement!
+
+h2. Problems
+
+Current approach has some problems:
+* @TileTable@ is indexed first by @y@, then by @x@. If you want to know the number of the tile in 12,16, you have to do @TileTable[16][12]@. It would be more appropiate to index the table first on @x@, and then on @y@.
+* @TileTable@ is a bit too cryptic. Numbers aren't as easy to interpret as, say, characters. Also, if you have more than 10 types of tiles, your tile array is going to become unaligned pretty easily.
+* You could use an array of characters instead, but then it would require too much typing. The equivalent of the table above using characters looks like this. Look how big it gets!:
+```lua
+TileTable = {
+  { '^','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','^' },
+  { '^',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','*',' ','^' },
+  { '^',' ','*',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','*',' ',' ',' ',' ',' ',' ',' ',' ','^' },
+  { '^',' ',' ',' ',' ',' ',' ',' ','#',' ',' ','#',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','^' },
+  { '^',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','^' },
+  { '^',' ',' ','^',' ',' ',' ',' ',' ','#','#',' ',' ','^',' ',' ',' ','^',' ','^','#','#',' ',' ','^' },
+  { '^',' ',' ','^',' ',' ',' ',' ','^','*','*','^',' ','#',' ',' ',' ','#',' ','^',' ',' ',' ',' ','^' },
+  { '^',' ',' ','^',' ',' ',' ',' ','^','*','*','^',' ',' ','^',' ','^',' ',' ','^','#','#',' ',' ','^' },
+  { '^',' ',' ','^',' ',' ',' ',' ','^','*','*','^',' ',' ','#',' ','#',' ',' ','^',' ',' ',' ',' ','^' },           
+  { '^',' ',' ','^',' ',' ',' ',' ','#','*','*','#',' ',' ',' ','^',' ',' ',' ','^',' ',' ',' ',' ','^' },
+  { '^',' ',' ','#','#','#','#',' ',' ','#','#',' ',' ',' ',' ','#',' ','*',' ','#','#','#',' ',' ','^' },
+  { '^',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','^' },
+  { '^',' ',' ',' ',' ',' ',' ',' ',' ','#',' ',' ',' ',' ','#','#','^',' ',' ',' ',' ',' ',' ',' ','^' },
+  { '^',' ',' ',' ',' ',' ',' ',' ','^','*','^',' ',' ',' ',' ',' ','#',' ',' ',' ',' ',' ',' ',' ','^' },
+  { '^',' ',' ','*',' ',' ',' ',' ','#','*','#',' ',' ',' ',' ','#',' ',' ',' ',' ',' ',' ',' ',' ','^' },
+  { '^',' ',' ',' ',' ',' ',' ',' ',' ','#',' ',' ','#',' ','#',' ',' ',' ',' ',' ',' ',' ','*',' ','^' },
+  { '^',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','^' },
+  { '#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#' }
+}
+```
+We will see how to solve all these problems on the next step.
+
+h2. Exercises
+
+# Experiment changing the numbers of TileTable, and getting new  figures.
+ 
+
+
+
+
+
+
+fn1. This isn't the complete truth. Only the elements indexed in 1,2,3... n without nils between them are counted by the # operator. Just to prove that Lua also has some madness.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

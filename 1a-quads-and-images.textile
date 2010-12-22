@@ -120,7 +120,7 @@ Note that this is equivalent to doing
   local tileH = 32
 ```
 
-Then we create two more variables. These will store the __tileset__ complete height and width:
+Then we create two more variables. These will store the _tileset_ complete height and width:
 ```lua
   local tilesetW, tilesetH = Tileset:getWidth(), Tileset:getHeight()
 ```
