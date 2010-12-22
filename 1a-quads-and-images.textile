@@ -63,7 +63,7 @@ When dealing with tile-based games, it is very common to use a single image as a
 
 countryside.png is actually a tileset containing 4 32x32 tiles. Showing the tile separations, it would look like this:
 
-[[images/countryside-with-separations.png|align=center]]
+[[images/countryside-with-separations.png|align=center|width=128px|height=128px]]
 
 Since we'll be using countryside.png as a tileset, I'll load it and assign it to a variable called "Tileset".
 
@@ -85,7 +85,7 @@ We'll need to create one Quad for every tile inside our tileset.
 
 On this example we'll be needing only the two tiles on the top row. I've labelled them as "Grass" and "Box" on the image below:
 
-[[images/countryside-with-labels.png|align=center]]
+[[images/countryside-with-labels.png|align=center|width=128px|height=128px]]
 
 Here's the code that creates the two quads for those tiles:
 
