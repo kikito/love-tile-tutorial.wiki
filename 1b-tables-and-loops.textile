@@ -1,4 +1,3 @@
-
 h2. Copy-paste code vs dry code
 
 On step 1a we ended up with a code that looked like this:
@@ -126,7 +125,7 @@ We are using the shortcut notation there. That code is equivalent to this one:
   Quads[4] = love.graphics.newQuad(32, 32, TileW, TileH, tilesetW, tilesetH) -- 4 = boxtop
 ```
 
-Now we can reference the grass quad as Quad[1], and the flowers quad as Quad[3].
+Now we can reference the grass quad as @Quad[1]@, and the flowers quad as @Quad[3]@.
 
 
 h2. Subtables
