@@ -39,7 +39,7 @@ For games, I recommend using the .png format, since it is:
 
 On this tutorial we'll use a very small tileset containing only 4 tiles. This tileset is called countryside.png:
 
-[[images/countryside.png]]
+[[images/countryside.png|align=center]]
 
 In LÖVE, images are loaded with [[love.graphics.newImage | http://love2d.org/wiki/love.graphics.newImage]]. Then they have to be assigned to a variable (more about that in a minute) before they are drawn to the screen with [[love.graphics.draw | http://love2d.org/wiki/love.graphics.draw]].
 
@@ -63,7 +63,7 @@ When dealing with tile-based games, it is very common to use a single image as a
 
 countryside.png is actually a tileset containing 4 32x32 tiles. Showing the tile separations, it would look like this:
 
-[[images/countryside-with-separations.png]]
+[[images/countryside-with-separations.png|align=center]]
 
 Since we'll be using countryside.png as a tileset, I'll load it and assign it to a variable called "Tileset".
 
@@ -85,7 +85,7 @@ We'll need to create one Quad for every tile inside our tileset.
 
 On this example we'll be needing only the two tiles on the top row. I've labelled them as "Grass" and "Box" on the image below:
 
-[[images/countryside-with-labels.png]]
+[[images/countryside-with-labels.png|align=center]]
 
 Here's the code that creates the two quads for those tiles:
 
