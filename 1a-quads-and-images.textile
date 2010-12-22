@@ -161,9 +161,11 @@ function love.draw()
 end
 ```
 
-But writing code like this is a pain! Imagine how much code you would have to write for filling the complete screen!
+When executed, this will give you:
 
-Our next step will be to streamline those lines so drawing tiles isn't so painful.
+[[images/1a-screenshot.png|align=center]]
+
+But writing code like this is a pain! Our next step will be to streamline those lines so drawing tiles isn't so painful.
 
 h1. Exercises
 
