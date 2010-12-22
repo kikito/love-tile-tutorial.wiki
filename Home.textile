@@ -10,7 +10,7 @@ h1. Index
 h2. 1. Tiles
 
 a) [[Quads and Images | 1a-quads-and-images]]
-b) [[Tables | 1b-tables-and-loops]]
+b) [[Tables and Loops | 1b-tables-and-loops]]
 c) [[Strings | 1c-strings]]
 d) [[Tables revisited | 1d-tables-revisited]]
 e) [[Functions | 1e-functions]]
