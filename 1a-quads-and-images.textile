@@ -39,7 +39,7 @@ For games, I recommend using the .png format, since it is:
 
 On this tutorial we'll use a very small tileset containing only 4 tiles. This tileset is called countryside.png:
 
-[[images/countryside.png|align=center]]
+[[images/countryside.png|align=center|width=128px|height=128px]]
 
 In LÖVE, images are loaded with [[love.graphics.newImage | http://love2d.org/wiki/love.graphics.newImage]]. Then they have to be assigned to a variable (more about that in a minute) before they are drawn to the screen with [[love.graphics.draw | http://love2d.org/wiki/love.graphics.draw]].
 
