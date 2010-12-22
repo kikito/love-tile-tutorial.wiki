@@ -24,7 +24,7 @@ h3(#dry). DRY
 
 There's a programming rule called [[Don't Repeat Yourself|http://en.wikipedia.org/wiki/Don%27t_repeat_yourself]], or DRY, that specifically targets this kind of code. When you transform Copy-paste code into non-repetitive code, you can say that your code has been DRYed, or that your code is dry. 
 
-h2.  Assigning numbers to tiles
+h2. Assigning numbers to tiles
 
 On this example we'll be using the 4 tiles we had on the previous one:
 
@@ -36,7 +36,7 @@ On this step, we'll use numbers to represent each type of tile. Grass will be re
 
 h2. Basic table usage
 
-I'm going to take a brief detour here to talk about basic table usage in Lua. Feel free to skip to [[#the-quads-table|next section]] if you already know about this stuff.
+I'm going to take a brief detour here to talk about basic table usage in Lua. Feel free to skip to the "Quads Table" section if you already know about this stuff.
 
 h3. Table creation
 
@@ -247,7 +247,8 @@ h3. Tables with variable length - the @#@ operator
 
 The code above worked only if you knew that the @Messages@ table had 6 messages exactly. What if sometimes it has more than 6? Or less? How do you adjust the @limit@ so it matches the table length?
 
-Lua has an operator that returns the length of a table - it's the @#@ character. It precedes tables, just like the minus operator for making a negative number. It returns the number of elements that a table has[1]. 
+Lua has an operator that returns the length of a table - it's the @#@ character. It precedes tables, just like the minus operator for making a negative number. It returns the number of elements that a table has (This isn't the complete truth. Only the elements indexed in 1,2,3... n without nils between them are counted by the # operator. Just to prove that Lua also has some madness.)
+ 
 
 So you just have use the @#@ operator on the previous loop:
 
@@ -258,6 +259,7 @@ function love.draw()
   end
 end
 ```
+
 
 h3. Nested loops
 
@@ -378,10 +380,7 @@ h2. Exercises
 
 
 
-
-
-
-fn1. This isn't the complete truth. Only the elements indexed in 1,2,3... n without nils between them are counted by the # operator. Just to prove that Lua also has some madness.
+<hr />
 
 
 
