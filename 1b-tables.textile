@@ -1,0 +1,37 @@
+
+h2. Copy-paste code vs dry code
+
+On step 1a we ended up with a code that looked like this:
+```lua
+function love.draw()
+  love.graphics.drawq(Tileset, GrassQuad, 368, 268)
+  love.graphics.drawq(Tileset, GrassQuad, 400, 268)
+  love.graphics.drawq(Tileset, GrassQuad, 432, 268)
+  love.graphics.drawq(Tileset, GrassQuad, 368, 300)
+  love.graphics.drawq(Tileset, BoxQuad  , 400, 300)
+  love.graphics.drawq(Tileset, GrassQuad, 432, 300)
+  love.graphics.drawq(Tileset, GrassQuad, 368, 332)
+  love.graphics.drawq(Tileset, GrassQuad, 400, 332)
+  love.graphics.drawq(Tileset, GrassQuad, 432, 332)
+end
+```
+
+This code is usually called "Copy-paste code". It is a bad way of doing things because there's a lot of unnecessary repetition - and that complicates making changes. For example, if you wanted to rename the @Tileset@ variable to @TileSet@ (the second one has an uppercase 'S'), you would have to change it in no less than 9 lines.
+
+When you see code that repeats itself a lot, there's probably a way of writing it using tables and/or loops. That's what we're going to do on this step.
+
+There's a programming rule called [[Don't Repeat Yourself|http://en.wikipedia.org/wiki/Don%27t_repeat_yourself]], or DRY, that specifically targets this kind of code. When you transform Copy-paste code into non-repetitive code, you can say that your code has been DRYed, or that your code is dry. 
+
+h2.  Numbers to tiles
+
+On this example we'll be using the 4 tiles we had on the previous one:
+
+[[images/countryside-with-labels.png|align=center|width=128px|height=128px]]
+
+But on this case we'll assign numbers to those tiles: Grass will be 0, Box will be 1, Boxtop will be 2, and Flowers will be 3:
+
+
+
+
+
+

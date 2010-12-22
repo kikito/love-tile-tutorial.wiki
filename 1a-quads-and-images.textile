@@ -39,7 +39,7 @@ For games, I recommend using the .png format, since it is:
 
 On this tutorial we'll use a very small tileset containing only 4 tiles. This tileset is called countryside.png:
 
-[[images/countryside.png|align=center]]
+[[images/countryside.png|align=center|width=128px|height=128px]]
 
 In LÖVE, images are loaded with [[love.graphics.newImage | http://love2d.org/wiki/love.graphics.newImage]]. Then they have to be assigned to a variable (more about that in a minute) before they are drawn to the screen with [[love.graphics.draw | http://love2d.org/wiki/love.graphics.draw]].
 
@@ -63,7 +63,7 @@ When dealing with tile-based games, it is very common to use a single image as a
 
 countryside.png is actually a tileset containing 4 32x32 tiles. Showing the tile separations, it would look like this:
 
-[[images/countryside-with-separations.png|align=center]]
+[[images/countryside-with-separations.png|align=center|width=128px|height=128px]]
 
 Since we'll be using countryside.png as a tileset, I'll load it and assign it to a variable called "Tileset".
 
@@ -85,7 +85,7 @@ We'll need to create one Quad for every tile inside our tileset.
 
 On this example we'll be needing only the two tiles on the top row. I've labelled them as "Grass" and "Box" on the image below:
 
-[[images/countryside-with-labels.png|align=center]]
+[[images/countryside-with-labels.png|align=center|width=128px|height=128px]]
 
 Here's the code that creates the two quads for those tiles:
 
@@ -168,4 +168,5 @@ Our next step will be to streamline those lines so drawing tiles isn't so painfu
 h1. Exercises
 
 # Make a cross replacing 4 GrassQuads by BoxQuads
-# C0reating a new Quad called Flowers, pointing to the tile with flowers inside countryside.png . Replace 1 of the grass quads on love.draw with a flower quad.
+# Create a new Quad called Flowers, pointing to the tile with flowers inside countryside.png . Replace 1 of the grass quads on love.draw with a flower quad.
+# Create a new Quad called BoxTop, pointing to the remaining tile. Put some BoxTops just above one or two Boxes.
