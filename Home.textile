@@ -19,3 +19,15 @@ f) [[Files | 1f-files]]
 
 
 
+h1. About the art
+
+The images appearing on this tutorial were initially created by [[Silveira Neto | http://silveiraneto.net]] and his OpenPixels projects:
+
+* [[ Free tileset | http://silveiraneto.net/2009/07/31/my-free-tileset-version-10/]]
+* [[ OpenChars | http://silveiraneto.net/2010/05/19/openpixels-%E2%80%93-chars/]]
+
+Thanks to him for providing the artistic muscle I lack.
+
+
+
+
