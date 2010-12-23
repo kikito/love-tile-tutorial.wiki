@@ -186,7 +186,7 @@ Now we can do that using a table with subtables, like so:
 TileTable = {
   { 1,1,1 },
   { 1,2,1 },
-  { 1,1,1 }
+  { 1,1,1 }  -- notice that the last comma isn't needed here
 }
 ```
 
