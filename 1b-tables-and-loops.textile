@@ -141,7 +141,9 @@ function love.load()
 end
 ```
 
-Now @MyGlobalTable[1]@ is also a table - we can say it is a _subtable_ of @MyGlobalTable@. You can add stuff inside it like this:
+Now @MyGlobalTable[1]@ points to a table inside @MyGlobalTable@ - we call those _subtables_.
+
+You can add stuff inside it like this:
 
 ```lua
 function love.load()

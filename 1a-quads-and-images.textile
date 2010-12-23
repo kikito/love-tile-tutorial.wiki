@@ -7,11 +7,11 @@ This tutorial assumes that you know how what main.lua is, and how love.load and 
 * For main.lua, see the [[LÖVE getting started page | http://love2d.org/wiki/Getting_Started ]]
 * For love.load and love.draw, see [[the LÖVE callbacks tutorial | http://love2d.org/wiki/Tutorial:Callback_Functions]]
 
-It also assumes that you know a little bit of Lua; at least what do Lua comments look like.
+It also assumes that you know a little bit of Lua; at least how Lua comments look like.
 
 h2. Global variables vs local variables
 
-On this tutorial series we'll try to minimize the number of global variables used. Global variables will begin with uppercase and local variables will begin with lowercase. Function methods will allways begin with lowercase.
+On this tutorial series we'll try to minimize the number of global variables used. Global variables will begin with uppercase and local variables will begin with lowercase. Function methods will always begin with lowercase.
 
 ```lua
 function love.load()
@@ -34,7 +34,7 @@ h2. Images
 LÖVE is able to load and display any of the usual types of [[images | http://love2d.org/wiki/Image]] (png, jpg, gif, etc) on the screen.
 
 For games, I recommend using the .png format, since it is:
-* loss-ness, meaning that all your pixels will be respected, as opposed to jpg, for example.
+* loss-less, meaning that all your pixels will be respected, as opposed to jpg, for example.
 * allows for different levels of transparency, as opposed to gif, which only allows "totally transparent" and "totally opaque".
 
 On this tutorial we'll use a very small tileset containing only 4 tiles. This tileset is called countryside.png:
@@ -45,15 +45,15 @@ In LÖVE, images are loaded with [[love.graphics.newImage | http://love2d.org/wi
 
 h3. Power of two
 
-In LÖVE, it is not recommendable that your images have arbitrary sizes. Their dimensions have to be a power-of-two.
+You'll want to stick to powers of two for the dimensions of your images.
 
 Power-of-two numbers are numbers obtained multiplying 2 for itself a certain number of times. Here's a list showing the first 10 powers of two:
 
-2,4,8,16,32,64,128,256,512,1024,...
+2 4 8 16 32 64 128 256 512 1024 ...
 
 Your images width and height must be on that list. 32x128, 256x256, 8x1024 are all valid image sizes. 200x300 is not a valid image size.
 
-The reason for this recommendation is that, while non-power-of-two images work on most computers (probably they work on yours) they don't work in all computers - they make them glitchy. If you stick with power-of-two dimensions, you will avoid graphical issues on other computers.
+The reason for this recommendation is that, while non-power-of-two images work on most computers (they will work on yours, probably) they will produce glitchy graphics on some. If you stick with power-of-two dimensions, you are guaranteed to avoid these issues.
 
 You may notice that countryside.png is a power-of-two image.
 
@@ -61,7 +61,7 @@ h3. Tilesets
 
 When dealing with tile-based games, it is very common to use a single image as a "container", filling it up with a table of tiles. These images are usually called 'tilesets'.
 
-countryside.png is actually a tileset containing 4 32x32 tiles. Showing the tile separations, it would look like this:
+We'll use countryside.png as tileset containing 4 32x32 tiles. Showing the tile separations, it would look like this:
 
 [[images/countryside-with-separations.png|align=center|width=128px|height=128px]]
 
@@ -75,7 +75,7 @@ end
 
 If you are using a semi-decent image editor (I use [[gimp | http://www.gimp.org]], even if its interface is a mess) then you will probably be able to configure it so it shows a grid to help you see the tile boundaries.
 
-For now these separations exist only conceptually. Let's tell about them to LÖVE.
+For now these separations exist only conceptually. Let's tell LÖVE about them.
 
 h2. Quads
 
@@ -83,7 +83,7 @@ Quads are the way we tell LÖVE that an image has tiles inside it. They are crea
 
 We'll need to create one Quad for every tile inside our tileset.
 
-On this example we'll be needing only the two tiles on the top row. I've labelled them as "Grass" and "Box" on the image below:
+In this example we'll be needing only the two tiles on the top row. I've labelled them as "Grass" and "Box" on the image below:
 
 [[images/countryside-with-labels.png|align=center|width=128px|height=128px]]
 
@@ -120,7 +120,7 @@ Note that this is equivalent to doing
   local tileH = 32
 ```
 
-Then we create two more variables. These will store the _tileset_ complete height and width:
+Then we create two more variables. These will store the height and width of the complete _tileset_ (not just a single tile) :
 ```lua
   local tilesetW, tilesetH = Tileset:getWidth(), Tileset:getHeight()
 ```
@@ -145,7 +145,7 @@ love.graphics.drawq takes 4 parameters:
 * The second one is the quad that points to the tile you want to draw from that quad
 * The last two are the x,y coordinates on the screen where you want to draw the tile
 
-With this in mind, this code will draw a box on the center of the screen, surrounded by 9 grass tiles:
+With this in mind, this code will draw a box on the center of the screen, surrounded by 8 grass tiles:
 
 ```lua
 function love.draw()
