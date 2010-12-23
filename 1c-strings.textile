@@ -1,7 +1,7 @@
 
 h2. The problem
 
-The problem we were trying to resolve earlier on consisted was treefold:
+The problem we were trying to resolve earlier on was treefold:
 
 * We wanted something that we could index with the x first, and then the y.
 * For the tile types, we want something more expressive than numbers. Probably characters.
