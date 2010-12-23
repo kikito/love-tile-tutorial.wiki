@@ -40,15 +40,4 @@ The apostrophized equivalent of that string must use escape sequences:
 local multiLine = 'This is\na\nmultiline\nstring'
 ```
 
-h2. String splitting
 
-We'll need argh
-
-
- 
-
-
-h2. Regular expressions
-
-
-Lua is has a very peculiar way of dealing with strings. I
