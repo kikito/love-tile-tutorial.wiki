@@ -211,7 +211,7 @@ function love.draw()
 end
 ```
 
-But that code isn't very [[DRY|#dry]]. In order to take repetition out of it, we can use a @for@ loop. It would look like this:
+But that code isn't very DRY. In order to take repetition out of it, we can use a @for@ loop. It would look like this:
 
 ```lua
 function love.draw()
