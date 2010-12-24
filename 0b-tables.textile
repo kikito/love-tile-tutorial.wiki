@@ -1,0 +1,111 @@
+
+h1. Table creation
+
+Tables in lua are created using @{@ and @}@ . You can create an empty table and assign it to a global variable like this:
+
+```lua
+function love.load()
+  MyGlobalTable = {}
+end
+```
+
+h1. Table filling & accessing with numbers
+
+You can insert elements on a table in several ways. The simplest one to understand is the one that uses @[@ and @]@ to index the table.
+
+For example, this will store the string @'My first table element'@ into @MyGlobalTable@, in position 1:
+
+```lua
+function love.load()
+  MyGlobalTable = {}
+  MyGlobalTable[1] = 'My first element'
+end
+```
+You can then retrieve the element using the same notation. The following example retrieves the text from @MyGlobalTable[1]@ and prints it on the screen:
+
+```lua
+function love.load()
+  MyGlobalTable = {}
+  MyGlobalTable[1] = 'My first element'
+end
+function love.draw()
+  love.graphics.print(MyGlobalTable[1],100,100) -- prints 'My first element' on 100,100
+end
+```
+
+You can add more items in positions 2, 3, etc.
+
+```lua
+function love.load()
+  MyGlobalTable = {}
+  MyGlobalTable[1] = 'My first element'
+  MyGlobalTable[2] = 'My second element'
+end
+```
+
+We've been storing only strings in our examples, but we can store pretty much anything in tables - even LÖVE-created stuff, like quads and images.
+
+h1. Shortcut syntax
+
+Creating an empty table and storing stuff in positions 1,2,3, etc is so common that there's a shortcut syntax just for that. The following does exactly the same thing as the previous 5 lines:
+
+```lua
+function love.load()
+  MyGlobalTable = { 'My first element', 'My second element' }
+end
+```
+
+You can reference the values inside the table exactly as before:
+```lua
+function love.draw()
+  love.graphics.print(MyGlobalTable[1],100,100) -- prints 'My first element' on 100,100
+  love.graphics.print(MyGlobalTable[2],100,200) -- prints 'My second element' on 200,100
+end
+```
+
+h1. Subtables
+
+I've mentioned before that you can store pretty much anyting inside a table. If you have an inquisitive mind, you might have asked yourself "Can I put tables inside tables?"
+
+And yes, you can. It's in fact a very useful thing to do. Here's how you do that:
+
+```lua
+function love.load()
+  MyGlobalTable = {}
+  MyGlobalTable[1] = {}
+end
+```
+
+Now @MyGlobalTable[1]@ points to a table inside @MyGlobalTable@ - we call those _subtables_.
+
+You can add stuff inside it like this:
+
+```lua
+function love.load()
+  MyGlobalTable = {}
+  MyGlobalTable[1] = {}
+  MyGlobalTable[1][1] = 'Stuff inside a sub-table'
+  MyGlobalTable[1][2] = 'More stuff inside a sub-table'
+end
+```
+
+The shortcut syntax also works for subtables. This is equivalent to all the lines above:
+
+```lua
+function love.load()
+  MyGlobalTable = { { 'Stuff inside a sub-table', 'More stuff inside a sub-table' } }
+end
+```
+
+And you can add more than one subtable, of course:
+```lua
+function love.load()
+  MyGlobalTable = { 
+    { 'Stuff inside a sub-table', 'More stuff inside a sub-table' },
+    { 'Stuff inside the second sub-table', 'Even more stuff' }
+  }
+end
+```
+
+
+

@@ -1,35 +1,10 @@
 On this tutorial step we'll learn two basic concepts for tile-based games: Quads and Images.
 
-h2. Assumptions
+h3. Prerequisites
 
-This tutorial assumes that you know how what main.lua is, and how love.load and love.draw work.
+This tutorial step assumes that you know what *local and global variables* are, and you know about *love.load* and *love.draw*. If you don't know about those, please read the [[basic concepts|0a-basic-concepts]] first.
 
-* For main.lua, see the [[LÖVE getting started page | http://love2d.org/wiki/Getting_Started ]]
-* For love.load and love.draw, see [[the LÖVE callbacks tutorial | http://love2d.org/wiki/Tutorial:Callback_Functions]]
-
-It also assumes that you know a little bit of Lua; at least how Lua comments look like.
-
-h2. Global variables vs local variables
-
-On this tutorial series we'll try to minimize the number of global variables used. Global variables will begin with uppercase and local variables will begin with lowercase. Function methods will always begin with lowercase.
-
-```lua
-function love.load()
-  MyGlobalVariable = 'a global variable'
-  local myLocalVariable = 'I am local'
-end
-
-function love.draw()
-  print('MyGlobalVariable is', MyGlobalVariable)
-  print('myLocalVariable is', myLocalVariable)
-end
-
--- output:
--- MyGlobalVariable is a global variable
--- myLocalVariable is
-```
-
-h2. Images
+h1. Images
 
 LÖVE is able to load and display any of the usual types of [[images | http://love2d.org/wiki/Image]] (png, jpg, gif, etc) on the screen.
 
@@ -43,7 +18,7 @@ On this tutorial we'll use a very small tileset containing only 4 tiles. This ti
 
 In LÖVE, images are loaded with [[love.graphics.newImage | http://love2d.org/wiki/love.graphics.newImage]]. Then they have to be assigned to a variable (more about that in a minute) before they are drawn to the screen with [[love.graphics.draw | http://love2d.org/wiki/love.graphics.draw]].
 
-h3. Power of two
+h2. Power of two
 
 You'll want to stick to powers of two for the dimensions of your images.
 
@@ -57,7 +32,7 @@ The reason for this recommendation is that, while non-power-of-two images work o
 
 You may notice that countryside.png is a power-of-two image.
 
-h3. Tilesets
+h2. Tilesets
 
 When dealing with tile-based games, it is very common to use a single image as a "container", filling it up with a table of tiles. These images are usually called 'tilesets'.
 
@@ -77,7 +52,7 @@ If you are using a semi-decent image editor (I use [[gimp | http://www.gimp.org]
 
 For now these separations exist only conceptually. Let's tell LÖVE about them.
 
-h2. Quads
+h1. Quads
 
 Quads are the way we tell LÖVE that an image has tiles inside it. They are created using [[love.graphics.newQuad | http://love2d.org/wiki/love.graphics.newQuad]]
 

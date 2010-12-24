@@ -1,5 +1,10 @@
+On this step we'll build the @TileTable@ variable by parsing a string.
 
-h2. The problem
+h2. Prerequisites
+
+This step assumes that you understand what *multi-line* strings are. They are explained on the [[strings tutorial|0d-strings]], if you need to review them.
+
+h1. The problem
 
 The problem we were trying to resolve earlier on was treefold:
 
@@ -7,37 +12,8 @@ The problem we were trying to resolve earlier on was treefold:
 * For the tile types, we want something more expressive than numbers. Probably characters.
 * We want to keep the typing to the bare minimum. Remove all the unnecessary characters - colons, commas, apostrophes, etc.
 
-We can start tracking this problem by using Lua's multi-lined strings.
+It seems like a job for Lua's strings.
 
-h2. Multi-lined strings
 
-You will probably be familiar with Lua strings already. And you probably know they can be limited by double quotes ("") and apostrophes('')
-
-```lua
-local apostrophized = 'This string is limited by apostrophes'
-local quotized     = "This string is limited by quotes"
-```
-
-You might have forgotten about the third string limiter: the double-bracket.
-```lua
-local doubleBracketized = [[This string is limited by doublebrackets]]
-```
-
-Strings created using double brackets have a couple interesting properties. The first one is that they are don't transform [[escape sequences|http://en.wikibooks.org/wiki/Lua_Programming/How_to_Lua/escape_sequence]].
-
-But we are interested in their second important property: they can span across several lines of code. Like so:
-```lua
-local multiLine = [[
-This is
-a
-multiline
-string
-]]
-```
-
-The apostrophized equivalent of that string must use escape sequences:
-```lua
-local multiLine = 'This is\na\nsingle-line\nstring\nwith\escape\sequences\nfor\nnewlines'
-```
 
 

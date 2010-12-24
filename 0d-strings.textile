@@ -1,0 +1,30 @@
+h2. Multi-lined strings
+
+You will probably be familiar with Lua strings already. And you probably know they can be limited by double quotes ("") and apostrophes('')
+
+```lua
+local apostrophized = 'This string is limited by apostrophes'
+local quotized     = "This string is limited by quotes"
+```
+
+You might have forgotten about the third string limiter: the double-bracket.
+```lua
+local doubleBracketized = [[This string is limited by doublebrackets]]
+```
+
+Strings created using double brackets have a couple interesting properties. The first one is that they are don't transform [[escape sequences|http://en.wikibooks.org/wiki/Lua_Programming/How_to_Lua/escape_sequence]].
+
+But we are interested in their second important property: they can span across several lines of code. Like so:
+```lua
+local multiLine = [[
+This is
+a
+multiline
+string
+]]
+```
+
+The apostrophized equivalent of that string must use escape sequences:
+```lua
+local multiLine = 'This is\na\nsingle-line\nstring\nwith\escape\sequences\nfor\nnewlines'
+```

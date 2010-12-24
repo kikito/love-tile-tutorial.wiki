@@ -1,13 +1,17 @@
 
-h1. LÖVE tile tutorial
-
 Welcome!
 
 The objective of this tutorial is teaching you how to use "LÖVE":http://love2d.org to create a tile-based level with a moving character, collisions and scrolling.
 
-h1. Index
+This tutorial is divided on 4 main parts, and each of those in several sections, or "steps".
 
-h2. 1. Tiles
+Most people will want to start on part 1 (Tiles). If you are not familiar with Lua or LÖVE itself, start on part 0 (Basic stuff)
+
+h2. Index
+
+h3. 1. Tiles
+
+This first part of the tutorial concentrates on loading and drawing the tiles themselves
 
 a) [[Quads and Images | 1a-quads-and-images]]
 b) [[Tables and Loops | 1b-tables-and-loops]]
@@ -16,10 +20,26 @@ d) [[Tables revisited | 1d-tables-revisited]]
 e) [[Functions | 1e-functions]]
 f) [[Files | 1f-files]]
 
+h3. 2. Entities
+
+This part deals with objects, the player, and basic collision.
+
+h3. 3. Scrolling (temporary name)
+
+What this part will cover is still uncertain. It will quite probably involve scrolling.
 
 
+h3. 0. Basic stuff
 
-h1. About the art
+This part covers the basis of LÖVE and Lua. If you are new to the engine or the language, start here.
+
+a) [[Basic Concepts | 0a-basic-concepts]]
+b) [[Tables | 0b-tables]]
+c) [[Loops | 0c-loops]]
+d) [[Strings | 0d-strings]]
+
+
+h2. About the art
 
 The images appearing on this tutorial were initially created by [[Silveira Neto | http://silveiraneto.net]] and his OpenPixels projects:
 
@@ -27,7 +47,3 @@ The images appearing on this tutorial were initially created by [[Silveira Neto 
 * [[ OpenChars | http://silveiraneto.net/2010/05/19/openpixels-%E2%80%93-chars/]]
 
 Thanks to him for providing the artistic muscle I lack.
-
-
-
-
