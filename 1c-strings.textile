@@ -2,7 +2,9 @@ On this step we'll build the @TileTable@ variable by parsing a string.
 
 h2. Prerequisites
 
-This step assumes that you understand what *multi-line* strings are. They are explained on the [[strings tutorial|0d-strings]], if you need to review them.
+This step assumes that you know what *multi-line strings*, *pattern matching* and *generic loops* are. They are explained on:
+* The [[strings tutorial|0d-strings]]
+* The [[loops tutorial|0d-loops]]
 
 h1. The problem
 
@@ -14,6 +16,216 @@ The problem we were trying to resolve earlier on was treefold:
 
 It seems like a job for Lua's strings.
 
+h1. Assigning chars to quads 
+
+Before we assigned a number to each quad. Now we'll assign characters instead.
+
+When doing this, it is a good idea to use characters whose shape reminds of the tile in question.
+
+I'll use space (' ') for the grass quad, '#' for the box, '^' for the box top, and '*' for the flower quad.
+
+[[images/countryside-with-chars.png|align=center|width=128px|height=128px]]
+
+h1. The @tileString@ string
+
+Let's remember the level we built on the previous step:
+
+[[images/1b-screenshot.png|align=center]]
+
+We could encode that level on a multi-line string the following way:
+
+```lua
+  local tileString = [[
+^#######################^
+^                    *  ^
+^  *                    ^
+^              *        ^
+^                       ^
+^    ##  ^##  ^## ^ ^   ^
+^   ^  ^ ^  ^ ^   ^ ^   ^
+^   ^  ^ ^ *# ^   ^ ^   ^
+^   ^  ^ ^##  ^## # #   ^
+^   ^  ^ ^  ^ ^    ^  * ^
+^ * ^  ^ ^  ^ ^    ^    ^
+^   #  # ^* # ^  * ^    ^
+^    ##  ###  ###  #    ^
+^                       ^
+^   *****************   ^
+^                       ^
+^  *                  * ^
+#########################
+]]
+```
+Let me put the data structure we had before, @TileTable@, for the sake of comparing:
+
+```lua
+TileTable = {
+  { 4,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,4 },
+  { 4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,1,4 },
+  { 4,1,3,1,1,1,1,1,1,1,1,1,1,1,1,3,1,1,1,1,1,1,1,1,4 },
+  { 4,1,1,1,1,1,1,1,2,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,4 },
+  { 4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,4 },
+  { 4,1,1,4,1,1,1,1,1,2,2,1,1,4,1,1,1,4,1,4,2,2,1,1,4 },
+  { 4,1,1,4,1,1,1,1,4,3,3,4,1,2,1,1,1,2,1,4,1,1,1,1,4 },
+  { 4,1,1,4,1,1,1,1,4,3,3,4,1,1,4,1,4,1,1,4,2,2,1,1,4 },
+  { 4,1,1,4,1,1,1,1,4,3,3,4,1,1,2,1,2,1,1,4,1,1,1,1,4 },           
+  { 4,1,1,4,1,1,1,1,2,3,3,2,1,1,1,4,1,1,1,4,1,1,1,1,4 },
+  { 4,1,1,2,2,2,2,1,1,2,2,1,1,1,1,2,1,3,1,2,2,2,1,1,4 },
+  { 4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,4 },
+  { 4,1,1,1,1,1,1,1,1,2,1,1,1,1,2,2,4,1,1,1,1,1,1,1,4 },
+  { 4,1,1,1,1,1,1,1,4,3,4,1,1,1,1,1,2,1,1,1,1,1,1,1,4 },
+  { 4,1,1,3,1,1,1,1,2,3,2,1,1,1,1,2,1,1,1,1,1,1,1,1,4 },
+  { 4,1,1,1,1,1,1,1,1,2,1,1,2,1,2,1,1,1,1,1,1,1,3,1,4 },
+  { 4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,4 },
+  { 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2 }
+}
+```
+
+The string version is easier to read and modify. It is a more adequate medium for the kind of data we want to represent.
+
+It is, however, unusable on its current state. You see, you can't do @tileString[x][y]@ (or @tileString[y][x]@) to obtain the character that is on x, y. And you can't iterate over the characters there as easily as you could with a table.
+
+Using characters on a table kind of defeats the purpose of using characters in the first place; readability and ease of edition are gone.
+
+```lua
+TileTable = {
+  { '^','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','^' },
+  { '^',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','*',' ','^' },
+  { '^',' ','*',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','*',' ',' ',' ',' ',' ',' ',' ',' ','^' },
+  { '^',' ',' ',' ',' ',' ',' ',' ','#',' ',' ','#',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','^' },
+  { '^',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','^' },
+  { '^',' ',' ','^',' ',' ',' ',' ',' ','#','#',' ',' ','^',' ',' ',' ','^',' ','^','#','#',' ',' ','^' },
+  { '^',' ',' ','^',' ',' ',' ',' ','^','*','*','^',' ','#',' ',' ',' ','#',' ','^',' ',' ',' ',' ','^' },
+  { '^',' ',' ','^',' ',' ',' ',' ','^','*','*','^',' ',' ','^',' ','^',' ',' ','^','#','#',' ',' ','^' },
+  { '^',' ',' ','^',' ',' ',' ',' ','^','*','*','^',' ',' ','#',' ','#',' ',' ','^',' ',' ',' ',' ','^' },           
+  { '^',' ',' ','^',' ',' ',' ',' ','#','*','*','#',' ',' ',' ','^',' ',' ',' ','^',' ',' ',' ',' ','^' },
+  { '^',' ',' ','#','#','#','#',' ',' ','#','#',' ',' ',' ',' ','#',' ','*',' ','#','#','#',' ',' ','^' },
+  { '^',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','^' },
+  { '^',' ',' ',' ',' ',' ',' ',' ',' ','#',' ',' ',' ',' ','#','#','^',' ',' ',' ',' ',' ',' ',' ','^' },
+  { '^',' ',' ',' ',' ',' ',' ',' ','^','*','^',' ',' ',' ',' ',' ','#',' ',' ',' ',' ',' ',' ',' ','^' },
+  { '^',' ',' ','*',' ',' ',' ',' ','#','*','#',' ',' ',' ',' ','#',' ',' ',' ',' ',' ',' ',' ',' ','^' },
+  { '^',' ',' ',' ',' ',' ',' ',' ',' ','#',' ',' ','#',' ','#',' ',' ',' ',' ',' ',' ',' ','*',' ','^' },
+  { '^',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','^' },
+  { '#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#','#' }
+}
+```
+
+This construction would be nice to *use*, but not to *modify* - it's got just too many characters.
+
+Plus, that table is indexed with the @y@ component first, and @x@ second. We want it the other way around.
+
+The solution is, of course, using @tileString@ to generate that second tiletable @TileTable@ (with @x@ and @y@ conveniently switched). This way, we can specify and modify the tiles in a way that is easy for the programmer, as well as having them arranged on a table that allows easy computerized manipulation.
+
+We can do that with some nested loops.
+
+h1. @tileString@ parsing
+
+Once @tileString@ is defined as mentioned above, the following code can generate a usable @TileTable@
+
+```lua
+  TileTable = {}
+  
+  local width = #(tileString:match("[^\n]+"))
+  
+  for x = 1,width do TileTable[x] = {} end
+
+  local x,y = 1,1
+  for row in tileString:gmatch("[^\n]+") do
+    x = 1
+    for character in row:gmatch(".") do
+      TileTable[x][y] = character
+      x = x + 1
+    end
+    y=y+1
+  end
+```
+
+As always, let's analyze it line by line.
+
+```lua
+  TileTable = {}
+```
+
+That's initializing the @TileTable@ variable with an empty string. Let's move a long.
+
+h2. Calculating @width@
+
+```lua
+  local width = #(tileString:match("[^\n]+"))
+```
+
+Now what the hell is THAT?
+
+That line is actually calculating the width of our map. It gets the first line, gets its length with the @#@ operator, and assigns that to a variable called @width@. In other words, it is equivalent to:
+
+```lua
+  local firstLine = tileString:match("[^\n]+")
+  local width = #(firstLine)
+```
+
+So we are invoking the @match@ method with this pattern @"[^\n]+"@. That pattern has been carefully crafted so it means "all characters between the start and a newline character". I'm not going to explain in detail how it works; you can deduce how that works by reading the [[Lua Pattern Tutorial on the LuaUsers wiki|http://lua-users.org/wiki/PatternsTutorial]].
+
+So, after that line, we know how wide our map is going to be.
+
+h2. Creating the columns
+
+```lua
+  for x = 1,width do TileTable[x] = {} end
+```
+
+That line is initializing TileTable with a number of empty tables that depends on the value of @width@. For example, if @width@=3, then TileTable will have 3 empty tables inside: @{ {}, {}, {} }@
+
+h2. Parsing rows
+
+```lua
+  local x,y = 1,1
+  for row in tileString:gmatch("[^\n]+") do
+```
+
+The first line there initializes two local variables called @x@ and @y@ to @1@.
+
+The second line starts a _generic loop_ that uses @string.gmatch@ as its _iterator function_ (if you don't understand those concepts, please review the the [[loops tutorial|0d-loops]]).
+
+On each iteration, @string.gmatch(pattern)@ returns the substrings matched by @pattern@. The pattern we are using(@"[^\n]+"@) is the same as before - it returns all the characters between each 2 newline characters. The visible effect is that on each iteration, the variable @row@ contains one line of @tileString@, starting on the first line.
+
+h2. Parsing cells
+
+```lua
+    x = 1
+    for character in row:gmatch(".") do
+```
+
+Resetting @x@ to 1 on the first line, and starting a nested generic loop, but this time iterating over the characters of @row@ (the @"."@ pattern means "any char"). Inside the body of this second loop, we'll iteratively have all the characters that @row@ contains, in order.
+
+```lua
+      TileTable[x][y] = character
+      x = x + 1
+```
+
+Once we have a character (in the variable called @character@) and @x@ and @y@ coordinates, we can set them up in @TileTable@.
+
+We also need to manually increase the value of @x@ (@string.gmatch@ doesn't provide a "counter" variable for doing it more automatically).
+
+h2. Ending the loops
+
+```lua
+    end
+    y=y+1
+  end
+```
+The first @end@ closes the loop parsing the cells in a row, while the second closes the external loop, the one that parsing the rows on the map. In between, it is necessary to manually increase the value of @y@, for the same reason that it was needed for @x@.
+
+h2. Result
+
+We were able to specify our tiles nicely, in a compact, expressive way, and we used some nested loops for making it understandable for the computer.
+
+[[images/1b-screenshot.png|align=center]]
+
+One issue that is emerging now is that our @love.load@ function takes 50 lines of code. And it is only loading the tile information; we are still not loading any menus, characters, etc. On the next step we'll move those 50 lines away so @love.load@ and @love.draw@ are better prepared for those future additions.
 
 
+h2. Exercises
+
+# Experiment changing the tiles on @TileString@
+# Change the grass character from a space (' ') to a dot ('.'). Change the @Quads@ & @TileString@ variables accordingly.
 
