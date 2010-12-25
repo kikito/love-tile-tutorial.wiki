@@ -1,0 +1,54 @@
+On this tutorial we'll use functions to organize our code a bit more.
+
+h2. The problem
+
+We have a 50-lines @love.load@ function, and that only handles tile-related data. If we keep putting code on that function, soon it will be unmanageable. We need to split it into functions.
+
+The simplest way to do it is moving everything we have inside @love.load@ to a new function called @loadMap@, and everything we have inside @love.draw@ to a function called @drawMap@. Then we can invoke those functions from inside @love.load@ and @love.draw@:
+
+```lua
+function loadMap()
+  ... -- everything we did inside love.load, is now here
+end
+
+function drawMap()
+  ... -- everything we did inside love.draw, is now here
+end
+
+
+function love.load()
+  loadMap()
+end
+
+function love.draw()
+  drawMap()
+end
+
+```
+
+This might sound like a very silly change, but it will help us tremendously in the future, when we have to do more stuff on those functions. Imagine:
+
+```lua
+function love.load()
+  loadMap()
+  loadEntities()
+  loadLights()
+  loadEffects()
+end
+
+function love.draw()
+  drawMap()
+  drawEntitites()
+  applyLights()
+  applyEffects()
+end
+
+```
+
+We are preparing the terrain so we can do that in the future. Our code will be more modular and expressive.
+
+And while we are on that, let's add even more modularity - on the next step we're moving the functions to a different file.
+
+h2. Exercises
+
+This step doesn't have any exercises.

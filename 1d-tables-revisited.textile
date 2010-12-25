@@ -80,6 +80,14 @@ This initializes @Quads@ using the values stored in @info@, and keeping the repe
 
 Now our code is better prepared for the future, when we have 64 different tiles!
 
+h1. Next steps
+
+Even if we have managed to get some expressive and DRY-ed code, our @love.load@ function is now 54-lines long.
+
+And it is only loading tile-related stuff. If we keep adding code that way, we'll end up having a 2000-line function. And that will be a hell to maintain.
+
+On our next section, we'll see how we can avoid that issue.
+
 h2. Exercises
 
 This step doesn't have any exercise.
