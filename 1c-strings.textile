@@ -4,7 +4,7 @@ h2. Prerequisites
 
 This step assumes that you know what *multi-line strings*, *pattern matching* and *generic loops* are. They are explained on:
 * The [[strings tutorial|0d-strings]]
-* The [[loops tutorial|0d-loops]]
+* The [[loops tutorial|0c-loops]]
 
 h1. The problem
 
@@ -26,7 +26,28 @@ I'll use space (' ') for the grass quad, '#' for the box, '^' for the box top, a
 
 [[images/countryside-with-chars.png|align=center|width=128px|height=128px]]
 
-h1. The @tileString@ string
+Before we where using numbers for indexing the @Quads@ table:
+
+```lua
+  Quads = {}
+  Quads[1] = love.graphics.newQuad(0,   0, TileW, TileH, tilesetW, tilesetH) -- 1 = grass
+  Quads[2] = love.graphics.newQuad(32,  0, TileW, TileH, tilesetW, tilesetH) -- 2 = box
+  Quads[3] = love.graphics.newQuad(0,  32, TileW, TileH, tilesetW, tilesetH) -- 3 = flowers
+  Quads[4] = love.graphics.newQuad(32, 32, TileW, TileH, tilesetW, tilesetH) -- 4 = boxtop
+```
+
+Now we'll use characters:
+
+```lua
+  Quads = {}
+  Quads[' '] = love.graphics.newQuad(0,   0, TileW, TileH, tilesetW, tilesetH) -- 1 = grass
+  Quads['#'] = love.graphics.newQuad(32,  0, TileW, TileH, tilesetW, tilesetH) -- 2 = box
+  Quads['*'] = love.graphics.newQuad(0,  32, TileW, TileH, tilesetW, tilesetH) -- 3 = flowers
+  Quads['^'] = love.graphics.newQuad(32, 32, TileW, TileH, tilesetW, tilesetH) -- 4 = boxtop
+```
+
+
+h1. The tileString string
 
 Let's remember the level we built on the previous step:
 
@@ -118,7 +139,7 @@ The solution is, of course, using @tileString@ to generate that second tiletable
 
 We can do that with some nested loops.
 
-h1. @tileString@ parsing
+h1. tileString parsing
 
 Once @tileString@ is defined as mentioned above, the following code can generate a usable @TileTable@
 
@@ -173,7 +194,9 @@ h2. Creating the columns
   for x = 1,width do TileTable[x] = {} end
 ```
 
-That line is initializing TileTable with a number of empty tables that depends on the value of @width@. For example, if @width@=3, then TileTable will have 3 empty tables inside: @{ {}, {}, {} }@
+That line is initializing @TileTable@ with a number of empty tables that depends on the value of @width@. For example, if @width@=3, then TileTable will have 3 empty tables inside: @{ {}, {}, {} }@
+
+Since we are creating the columns first, we are making sure that our @TileTable@ is indexed first by x, then by y.
 
 h2. Parsing rows
 
@@ -215,13 +238,29 @@ h2. Ending the loops
 ```
 The first @end@ closes the loop parsing the cells in a row, while the second closes the external loop, the one that parsing the rows on the map. In between, it is necessary to manually increase the value of @y@, for the same reason that it was needed for @x@.
 
+h2. Rendering
+
+The @love.draw@ function stays mainly untouched. Where before it said "number", now it will say "character". That's pretty much it.
+
+```lua
+function love.draw()
+  for y=1, #TileTable do
+    local row = TileTable[y]
+    for x=1, #row do
+      local character = row[x]
+      love.graphics.drawq(Tileset, Quads[character], (x-1)*TileW, (y-1)*TileH)
+    end
+  end
+end
+```
+
 h2. Result
 
 We were able to specify our tiles nicely, in a compact, expressive way, and we used some nested loops for making it understandable for the computer.
 
 [[images/1b-screenshot.png|align=center]]
 
-One issue that is emerging now is that our @love.load@ function takes 50 lines of code. And it is only loading the tile information; we are still not loading any menus, characters, etc. On the next step we'll move those 50 lines away so @love.load@ and @love.draw@ are better prepared for those future additions.
+On the next step, we'll keep using tables to make our code smaller and more dry.
 
 
 h2. Exercises

@@ -40,7 +40,7 @@ On this step, we'll use numbers to represent each type of tile. Grass will be re
 
 [[images/countryside-with-numbers.png|align=center|width=128px|height=128px]]
 
-h2(#the-quads-table). The Quads table
+h2. The Quads table
 
 We'll now create a global table called Quads. That table will contain 4 quads, in positions 1,2,3 and 4.
 
