@@ -15,8 +15,8 @@ This first part of the tutorial concentrates on loading and drawing the tiles th
 
 a) [[Quads and Images | 1a-quads-and-images]]
 b) [[Tables and Loops | 1b-tables-and-loops]]
-c) [[Strings | 1c-strings]]
-d) [[Tables revisited | 1d-tables-revisited]]
+c) [[More tables | 1c-more-tables]]
+d) [[Strings | 1d-strings]]
 e) [[Functions | 1e-functions]]
 f) [[Files | 1f-files]]
 

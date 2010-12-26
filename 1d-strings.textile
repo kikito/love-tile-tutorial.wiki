@@ -8,13 +8,13 @@ This step assumes that you know what *multi-line strings*, *pattern matching* an
 
 h1. The problem
 
-The problem we were trying to resolve earlier on was treefold:
+Using @TileTable@ instead of manually drawing each tile was certainly an improvement. But it wasn't exempt from problems. For instance:
 
-* We wanted something that we could index with the x first, and then the y.
-* For the tile types, we want something more expressive than numbers. Probably characters.
+* @TileTable@ is indexed first by the y-component, and then by x (@TileTable[y][x]@). That goes against all the programming and math conventions, in wich x precedes y (@TileTable[x][y]@) 
+* For the tile types, we want something more graphically expressive than digits. Characters sound like a good alternative.
 * We want to keep the typing to the bare minimum. Remove all the unnecessary characters - colons, commas, apostrophes, etc.
 
-It seems like a job for Lua's strings.
+It seems like a job for strings.
 
 h1. Assigning chars to quads 
 
@@ -26,25 +26,39 @@ I'll use space (' ') for the grass quad, '#' for the box, '^' for the box top, a
 
 [[images/countryside-with-chars.png|align=center|width=128px|height=128px]]
 
-Before we where using numbers for indexing the @Quads@ table:
+Before we where using numbers for indexing the @quadInfo@ table:
 
 ```lua
-  Quads = {}
-  Quads[1] = love.graphics.newQuad(0,   0, TileW, TileH, tilesetW, tilesetH) -- 1 = grass
-  Quads[2] = love.graphics.newQuad(32,  0, TileW, TileH, tilesetW, tilesetH) -- 2 = box
-  Quads[3] = love.graphics.newQuad(0,  32, TileW, TileH, tilesetW, tilesetH) -- 3 = flowers
-  Quads[4] = love.graphics.newQuad(32, 32, TileW, TileH, tilesetW, tilesetH) -- 4 = boxtop
+  local quadInfo = {
+    {  0,  0 }, -- 1 = grass 
+    { 32,  0 }, -- 2 = box
+    {  0, 32 }, -- 3 = flowers
+    { 32, 32 }  -- 4 = boxTop
+  }
 ```
 
 Now we'll use characters:
 
 ```lua
-  Quads = {}
-  Quads[' '] = love.graphics.newQuad(0,   0, TileW, TileH, tilesetW, tilesetH) -- 1 = grass
-  Quads['#'] = love.graphics.newQuad(32,  0, TileW, TileH, tilesetW, tilesetH) -- 2 = box
-  Quads['*'] = love.graphics.newQuad(0,  32, TileW, TileH, tilesetW, tilesetH) -- 3 = flowers
-  Quads['^'] = love.graphics.newQuad(32, 32, TileW, TileH, tilesetW, tilesetH) -- 4 = boxtop
+  local quadInfo = {
+    { ' ', 0,  0  }, -- grass 
+    { '#', 32,  0 }, -- box
+    { '*', 0, 32  }, -- flowers
+    { '^', 32, 32 }  -- boxTop
+  }
 ```
+
+The @Quad@ calculation has to be modified to take into account the new @quadInfo@ structure, and the fact that we use characters instead of numbers.
+
+```lua
+  Quads = {}
+  for _,info in ipairs(quadInfo) do
+    -- info[1] = the character, info[2] = x, info[3] = y
+    Quads[info[1]] = love.graphics.newQuad(info[2], info[3], Map.tileW,  Map.tileH, tilesetW, tilesetH)
+  end
+```
+
+
 
 
 h1. The tileString string
@@ -152,6 +166,7 @@ Once @tileString@ is defined as mentioned above, the following code can generate
 
   local x,y = 1,1
   for row in tileString:gmatch("[^\n]+") do
+    assert(#row == width, 'Map is not aligned: width of row ' .. tostring(y) .. ' should be ' .. tostring(width) .. ', but it is ' .. tostring(#row))
     x = 1
     for character in row:gmatch(".") do
       TileTable[x][y] = character
@@ -211,6 +226,14 @@ The second line starts a _generic loop_ that uses @string.gmatch@ as its _iterat
 
 On each iteration, @string.gmatch(pattern)@ returns the substrings matched by @pattern@. The pattern we are using(@"[^\n]+"@) is the same as before - it returns all the characters between each 2 newline characters. The visible effect is that on each iteration, the variable @row@ contains one line of @tileString@, starting on the first line.
 
+h2. Width invariant
+
+```lua
+    assert(#row == width, 'Map is not aligned: width of row ' .. tostring(y) .. ' should be ' .. tostring(width) .. ', but it is ' .. tostring(#row))
+```
+
+That line checks that your map is properly "aligned". That means that all rows have the same width as the first one. If that is not the case, the game will throw an error.
+
 h2. Parsing cells
 
 ```lua
@@ -238,7 +261,7 @@ h2. Ending the loops
 ```
 The first @end@ closes the loop parsing the cells in a row, while the second closes the external loop, the one that parsing the rows on the map. In between, it is necessary to manually increase the value of @y@, for the same reason that it was needed for @x@.
 
-h2. Rendering
+h1. Rendering
 
 The @love.draw@ function stays mainly untouched. Where before it said "number", now it will say "character". That's pretty much it.
 
@@ -254,7 +277,7 @@ function love.draw()
 end
 ```
 
-h2. Result
+h1. Result
 
 We were able to specify our tiles nicely, in a compact, expressive way, and we used some nested loops for making it understandable for the computer.
 
@@ -263,7 +286,7 @@ We were able to specify our tiles nicely, in a compact, expressive way, and we u
 On the next step, we'll keep using tables to make our code smaller and more dry.
 
 
-h2. Exercises
+h1. Exercises
 
 # Experiment changing the tiles on @TileString@
 # Change the grass character from a space (' ') to a dot ('.'). Change the @Quads@ & @TileString@ variables accordingly.

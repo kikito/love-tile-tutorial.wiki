@@ -45,7 +45,7 @@ end
 
 ```
 
-We are preparing the terrain so we can do that in the future. Our code will be more modular and expressive.
+We are preparing the terrain so we can do that later on, our code will be more modular and expressive.
 
 And while we are on that, let's add even more modularity - on the next step we're moving the functions to a different file.
 
