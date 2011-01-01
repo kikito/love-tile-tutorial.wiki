@@ -80,6 +80,29 @@ This initializes @Quads@ using the values stored in @info@, and keeping the repe
 
 Now our code is better prepared for the future, when we have 64 different tiles!
 
+h1. love.draw
+
+We have also made some changes on @love.draw@. This is the new one:
+
+```lua
+function love.draw()
+
+  for rowIndex,row in ipairs(TileTable) do
+    for columnIndex,number in ipairs(row) do
+      local x,y = (columnIndex-1)*TileW, (rowIndex-1)*TileH
+      love.graphics.drawq(Tileset, Quads[number], x, y)
+    end
+  end
+
+end
+```
+
+It is basically equivalent to the previous drawing loop, except that we are using @ipairs@ to iterate on both loops.
+
+In other words, we are using _generic_ loops instead of _numeric_ ones (see the [[loops tutorial|0c-loops]] if you are not sure about the difference). This way we can create the _iterator_ variables (@rowIndex@ and @columnIndex@) at the same time that we create the _values_ variables (@row@ and @number@). So our code is a bit shorter and easier to read.
+
+One small word of warning: using @ipairs@ is slightly less efficient than using a plain numeric loop, despite being shorter to write and easier to read. If you are having performance issues, keep in mind that you can squeeze some cycles by transforming loops with @ipairs@ into numeric ones. On the other hand, if you are _not_ having performance issues, I recommend using @ipairs@ instead - legibility is more important than getting a few extra cycles that you don't use anyway. 
+
 h1. Next steps
 
 On the next step we'll go further in optimizing @TileTable@ by using strings.
