@@ -77,10 +77,11 @@ Let's say that we wanted to represent what we had on the previous step:
 Now we can do that using a table with subtables, like so:
 
 ```lua
+-- 3 boxes arranged on a diagonal line:
 TileTable = {
-  { 1,1,1 },
+  { 1,1,2 },
   { 1,2,1 },
-  { 1,1,1 }  -- notice that the last comma isn't needed here
+  { 2,1,1 }  -- notice that the last comma isn't needed here
 }
 ```
 
@@ -94,17 +95,90 @@ Here it is:
 
 ```lua
 function love.draw()
-  for y=1, #TileTable do
-    local row = TileTable[y]
-    for x=1, #row do
-      local number = row[x]
-      love.graphics.drawq(Tileset, Quads[number], (x-1)*TileW, (y-1)*TileH)
+  for rowIndex=1, #TileTable do
+    local row = TileTable[rowIndex]
+    for columnIndex=1, #row do
+      local number = row[columnIndex]
+      love.graphics.drawq(Tileset, Quads[number], (columnIndex-1)*TileW, (rowIndex-1)*TileH)
     end
   end
 end
 ```
 
-We're just usig two nested loops, with local variables called @x@ and @y@. We use them to calculate the @number@ of the tile that we have to draw, as well as its coordinates on the screen. We obtain the quad defined with by @number@, and draw it on the screen.
+In order to understand those two loops, we're going to imagine that @TileTable@ is defined as above:
+
+```lua
+TileTable = {
+  { 1,1,2 },
+  { 1,2,1 },
+  { 2,1,1 }
+}
+```
+
+Keep in mind however that @TileTable@ could have any width and height.
+
+But on this example @TileTable@ is a table made out of 3 elements - each one of them is also a table. The tables inside @TileTable@ represent each "row" of 3 tiles.
+
+What we need is something that, using that table, tells us "grass goes here" and "a box goes over there".
+
+The easiest way is by making two loops, one inside the other.
+
+```lua
+  for rowIndex=1, #TileTable do
+    local row = TileTable[rowIndex]
+```
+
+The first loop (or "external" loop) has a looping variable called @rowIndex@. It starts on 1, and it's gradually incremented until it reaches the length of @TileTable@ (on this example, that's 3).
+
+So @rowIndex@ is 1 on the first loop iteration, 2 on the second one, and 3 on the third.
+
+@rowIndex@ is used to set up another variable, called simply @row@. @row@ will contain the different rows of TileTable (one on each iteration).
+
+On the first iteration, @rowIndex@ is 1, so @row@ is TileTable[1]; in other words, @row@ is the first subtable: @{1,1,2}@. Similarly, on the second iteration, @rowIndex@ is 2, and @row@ is @{1,2,1}@. Finally, on the last iteration, @row@ will be @{2,1,1}@.
+
+
+But we still don't have something that tells us "grass goes here". @row@ contains a "list" representing several horizontal tiles, but what we need is individual tiles instead.
+
+The trick is doing something with @row@ before it changes its value.
+
+The steps we need to perform could be written as follows:
+
+```lua
+row = {1,1,2}
+-- do something with row here
+row = {1,2,1}
+-- do something with row here
+row = {2,1,1}
+-- do something with row here
+
+```
+
+That "something" can even be another loop. We'll call that second loop the _internal loop_.
+
+```lua
+    for columnIndex=1, #row do
+      local number = row[columnIndex]
+```
+
+The internal loop defines another looping variable, this one called @columnIndex@. It goes iteratively from 1 to the length of @row@ (3, in our example).
+
+The first like inside the body of the internal loop sets up another variable called @number@. @number@ gets iteratively initialized with @row[1]@, @row[2]@ and @row[3]@. In other words, when @row@ is @{1,1,2}@, @number@ iterates over it, getting the values @1@,@1@ and @2@. It's called @number@ because it gets the "number" that represents each tile.
+
+```lua
+      local x = (columnIndex-1)*TileW
+      local y = (rowIndex-1)*TileH
+```
+
+With @number@ we have something that tells us "grass", "grass", "box", etc.
+
+The only thing missing is the "here" of "grass goes here". We encode that "here" in two variables, called @x@ and @y@. Their calculation is very simple. For @x@, we use @rowIndex@ and the tile width; for @y@, @columnIndex@ and the tile height.
+
+```lua
+      love.graphics.drawq(Tileset, Quads[number], x, y)
+```
+
+Finally, that last line obtains the quad referenced by @number@, and draws it on the coordinates calculated on @x@ and @y@.
+
 
 h2. Going big
 
@@ -142,10 +216,10 @@ Now imagine doing that with the code we had on the first step. Huge improvement!
 h1. Problems
 
 Current approach has some problems:
-* @TileTable@ is indexed first by @y@, then by @x@. If you want to know the number of the tile in 12,16, you have to do @TileTable[16][12]@. It would be more appropiate to index the table first on @x@, and then on @y@.
+* @TileTable@ is indexed first by row, then by column. If you want to know the number of the tile in 12,16, you have to do @TileTable[16][12]@. It would be more appropiate to index it like this @TileTable[12][16]@.
 * @TileTable@ is a bit too cryptic. Numbers aren't as easy to interpret as, say, characters. Also, if you have more than 10 types of tiles, your tile array is going to become unaligned pretty easily.
 We will see how to solve all these problems on the next step.
 
 h1. Exercises
 
-# Experiment changing the numbers of TileTable, and getting new  figures.
+# Experiment changing the numbers of @TileTable@, and getting new  figures.
