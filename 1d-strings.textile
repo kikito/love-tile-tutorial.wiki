@@ -261,21 +261,27 @@ h2. Ending the loops
 ```
 The first @end@ closes the loop parsing the cells in a row, while the second closes the external loop, the one that parsing the rows on the map. In between, it is necessary to manually increase the value of @y@, for the same reason that it was needed for @x@.
 
-h1. Rendering
+h1. love.draw
 
-The @love.draw@ function stays mainly untouched. Where before it said "number", now it will say "character". That's pretty much it.
+@love.draw@ will work much like before, with a couple changes:
 
 ```lua
 function love.draw()
-  for y=1, #TileTable do
-    local row = TileTable[y]
-    for x=1, #row do
-      local character = row[x]
-      love.graphics.drawq(Tileset, Quads[character], (x-1)*TileW, (y-1)*TileH)
+
+  for columnIndex,column in ipairs(TileTable) do
+    for rowIndex,char in ipairs(column) do
+      local x,y = (columnIndex-1)*TileW, (rowIndex-1)*TileH
+      love.graphics.drawq(Tileset, Quads[char], x, y)
     end
   end
+
 end
+
 ```
+
+The changes are:
+* First of all, the external loop is now iterating over the _columns_ instead of the _rows_ of @TileTable@, and the internal loop is the other way around. This is a direct consequence of rearranging @TileTable@ so it is indexed with columns first.
+* The second change is that we have renamed the internal value variable. It was called @number@, and now it's called @char@, to reflect that what we have in @TileTable@ are characters, not numbers.
 
 h1. Result
 
