@@ -47,8 +47,139 @@ end
 
 We are preparing the terrain so we can do that later on, our code will be more modular and expressive.
 
-And while we are on that, let's add even more modularity - on the next step we're moving the functions to a different file.
+h1. Parameters
+
+The other important thing we will now on this step is adding parameters.
+
+
+Let's start solving the single-mapness problem by giving a look at the @loadMap@ function (which now shold be located inside @map-functions.lua@).
+
+I've rearranged the lines a bit and I've added a "separator comment" in the middle of it:
+
+```lua
+function loadMap()
+  TileW, TileH = 32,32
+  
+  Tileset = love.graphics.newImage('countryside.png')
+
+  local quadInfo = { 
+    { ' ',  0,  0 }, -- grass 
+    { '#', 32,  0 }, -- box
+    { '^', 32, 32 }, -- boxTop
+    { '*',  0, 32 }  -- flowers
+  }
+  
+    local tileString = [[
+^#######################^
+^                    *  ^
+^  *                    ^
+^              *        ^
+^                       ^
+^    ##  ^##  ^## ^ ^   ^
+^   ^  ^ ^  ^ ^   ^ ^   ^
+^   ^  ^ ^ *# ^   ^ ^   ^
+^   ^  ^ ^##  ^## # #   ^
+^   ^  ^ ^  ^ ^    ^  * ^
+^ * ^  ^ ^  ^ ^    ^    ^
+^   #  # ^* # ^  * ^    ^
+^    ##  ###  ###  #    ^
+^                       ^
+^   *****************   ^
+^                       ^
+^  *                  * ^
+#########################
+]]
+
+----------------------------------------------------------------------------------------
+--                                      Separator                                     --
+----------------------------------------------------------------------------------------
+  local tilesetW, tilesetH = Tileset:getWidth(), Tileset:getHeight()
+  
+  Quads = {}
+  for _,info in ipairs(quadInfo) do
+    -- info[1] = character, info[2] = x, info[3] = y
+    Quads[info[1]] = love.graphics.newQuad(info[2], info[3], TileW, TileH, tilesetW, tilesetH)
+  end
+
+  TileTable = {}
+  
+  local width = #(tileString:match("[^\n]+"))
+  
+  for x = 1,width,1 do TileTable[x] = {} end
+
+  local x,y = 1,1
+  for row in tileString:gmatch("[^\n]+") do
+    x = 1
+    for character in row:gmatch(".") do
+      TileTable[x][y] = character
+      x = x + 1
+    end
+    y=y+1
+  end
+end
+```
+
+There's a difference between code from before and code after the separator.
+* The code before defines things that change from map to map, like the tileset used or the quad info.
+* The code after the separator is map-independent; it will always be the same, regardless of the map (assuming that we don't add new functionality).
+
+It would make sense to transform some of the global variables defined in @loadMap@ into parameters, so the part after the separator can be easily reused from map to map. Here's how that change would look:
+
+
+```lua
+function loadMap(tileW, tileH, tileSetPath, quadInfo, tileString)
+  TileW = tileW
+  TileH = tileH
+  Tileset = love.graphics.newImage(tilesetPath)
+  
+  local tilesetW, tilesetH = Tileset:getWidth(), Tileset:getHeight()
+  
+  Quads = {}
+  
+  ... (rest of the stuff that went "after the separator")
+end
+```
+
+This way @loadMap@ contains map-independent stuff, and can be more easily customized by using different parameters; which is exactly what we'll do in @love.load@:
+
+```lua
+function love.load()
+
+  local tileString = [[
+^#######################^
+^                    *  ^
+^  *                    ^
+^              *        ^
+^                       ^
+^    ##  ^##  ^## ^ ^   ^
+^   ^  ^ ^  ^ ^   ^ ^   ^
+^   ^  ^ ^ *# ^   ^ ^   ^
+^   ^  ^ ^##  ^## # #   ^
+^   ^  ^ ^  ^ ^    ^  * ^
+^ * ^  ^ ^  ^ ^    ^    ^
+^   #  # ^* # ^  * ^    ^
+^    ##  ###  ###  #    ^
+^                       ^
+^   *****************   ^
+^                       ^
+^  *                  * ^
+#########################
+]]
+
+  local quadInfo = { 
+    { ' ',  0,  0 }, -- grass 
+    { '#', 32,  0 }, -- box
+    { '^', 32, 32 }, -- boxTop
+    { '*',  0, 32 }  -- flowers
+  }
+
+  loadMap(32,32,'countryside.png',tileString,quadInfo)
+end
+```
 
 h2. Exercises
 
-This step doesn't have any exercises.
+# Think about the changes you would have to make into this code if you wanted to use 2 tilemaps instead of one. What about 3? What if each map could have a different number of tileMaps?
+## Think about how the @loadMap@ parameters would change.
+## Think about how @quadInfo@ could be updated so each quad could refer to a different tileset.
+## Think about how @drawMap@ would have to be changed, too.
