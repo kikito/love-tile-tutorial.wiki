@@ -1,3 +1,5 @@
+[[ &laquo; 0c Loops | 0c-loops ]] | [[ index | home ]]
+
 h2. Multi-lined strings
 
 You will probably be familiar with Lua strings already. And you probably know they can be limited by double quotes ("") and apostrophes('')
@@ -42,3 +44,5 @@ On this tutorial we'll use two patterns only.
 The first pattern is @"[^\n]+"@. It matches all the characters on a string until a newline character is found. This can be used in conjunction with the [[string.gmatch | http://lua-users.org/wiki/StringLibraryTutorial]] function to iterate over all the lines contained inside a string, using a generic loop.
 
 The second pattern is @"."@. It matches any character on a string, and when used with @string.gmatch@ it iterates over each character on the string.
+
+[[ &laquo; 0c Loops | 0c-loops ]] | [[ index | home ]]

@@ -1,3 +1,5 @@
+[[ &laquo; 1a Quads and Images | 1a-quads-and-images ]] | [[ index | home ]] | [[ source | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/b-tables-and-loops ]] | [[ 1c More Tables &raquo; | 1c-more-tables ]]
+
 h3. Prerequisites
 
 On this step we'll make use of *tables*, *subtables* and *nested loops*. You can read about those in the following sections:
@@ -223,3 +225,5 @@ We will see how to solve all these problems on the next step.
 h1. Exercises
 
 # Experiment changing the numbers of @TileTable@, and getting new  figures.
+
+[[ &laquo; 1a Quads and Images | 1a-quads-and-images ]] | [[ index | home ]] | [[ source | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/b-tables-and-loops ]] | [[ 1c More Tables &raquo; | 1c-more-tables ]]

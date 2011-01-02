@@ -1,3 +1,4 @@
+[[ index | home ]] | [[ 0b Tables &raquo; | 0b-tables ]]
 
 This is a very short lesson about basic Lua and LÖVE concepts. You should start here if you don't know very well what is LÖVE, or Lua.
 
@@ -146,5 +147,7 @@ Here're some links where you can deepen your knowledge about LÖVE and Lua:
 h1. Exercises
 
 # Change the declaration of @secret@ so you can use it inside @love.draw@
+
+[[ index | home ]] | [[ 0b Tables &raquo; | 0b-tables ]]
 
 

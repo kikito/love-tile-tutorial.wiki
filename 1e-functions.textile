@@ -1,3 +1,5 @@
+[[ &laquo; 1d Strings | 1d-strings ]] | [[ index | home ]] | [[ source | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/e-functions ]] | [[ 1f Files &raquo; | 1f-files ]]
+
 On this tutorial we'll use functions to organize our code a bit more.
 
 h2. The problem
@@ -183,3 +185,5 @@ h2. Exercises
 ## Think about how the @loadMap@ parameters would change.
 ## Think about how @quadInfo@ could be updated so each quad could refer to a different tileset.
 ## Think about how @drawMap@ would have to be changed, too.
+
+[[ &laquo; 1d Strings | 1d-strings ]] | [[ index | home ]] | [[ source | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/e-functions ]] | [[ 1f Files &raquo; | 1f-files ]]

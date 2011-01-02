@@ -1,3 +1,6 @@
+[[ &laquo; 1c More Tables | 1c-more-tables ]] | [[ index | home ]] | [[ source | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/d-strings ]] | [[ 1e Functions &raquo; | 1e-functions ]]
+
+
 On this step we'll build the @TileTable@ variable by parsing a string.
 
 h2. Prerequisites
@@ -296,4 +299,6 @@ h1. Exercises
 
 # Experiment changing the tiles on @TileString@
 # Change the grass character from a space (' ') to a dot ('.'). Change the @Quads@ & @TileString@ variables accordingly.
+
+[[ &laquo; 1c More Tables | 1c-more-tables ]] | [[ index | home ]] | [[ source | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/d-strings ]] | [[ 1e Functions &raquo; | 1e-functions ]]
 

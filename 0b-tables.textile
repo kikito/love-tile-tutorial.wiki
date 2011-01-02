@@ -1,3 +1,4 @@
+[[ &laquo; 0a Basic Concepts | 0a-basic-concepts ]] | [[ index | home ]] | [[ 0c Loops &raquo; | 0c-loops ]]
 
 h1. Table creation
 
@@ -106,6 +107,8 @@ function love.load()
   }
 end
 ```
+
+[[ &laquo; 0a Basic Concepts | 0a-basic-concepts ]] | [[ index | home ]] | [[ 0c Loops &raquo; | 0c-loops ]]
 
 
 

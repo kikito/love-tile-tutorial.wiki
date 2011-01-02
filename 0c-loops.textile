@@ -1,3 +1,5 @@
+[[ &laquo; 0b Tables | 0b-tables ]] | [[ index | home ]] | [[ 0d Strings &raquo; | 0c-strings ]]
+
 h2. The numeric @for@
 
 Let's say you have a 1-dimensional table (that means a table without subtables) with some strings inside it on a variable called @Messages@. And you want to print the strings on the screen. If you knew that the table had exactly 6 strings, you could do this:
@@ -115,3 +117,5 @@ end
 Both loops are equivalent in functionality. Generic loops with @ipairs@ tend to be easier to write and read than their numerical equivalents, but they are also a bit less efficient. If speed isn't an issue, I always recommend priming legibility over speed. Use @ipairs@ instead of numeric for whenever you can.
 
 @ipairs@ will not iterate over the values that aren't indexed with a number, and will stop on the first nil it finds. If you need to iterate over a table with non-numerical values, or with nil values in some cells, use @pairs@ instead of @ipairs@.
+
+[[ &laquo; 0b Tables | 0b-tables ]] | [[ index | home ]] | [[ 0d Strings &raquo; | 0c-strings ]]
