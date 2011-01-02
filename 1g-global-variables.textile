@@ -1,0 +1,77 @@
+On this last step we'll remove some global variables.
+
+h1. Global variables are bad
+
+Until now pretty much all the variables that we have been using have been global.
+
+Using global variables, in general, [[ is not a good thing | http://c2.com/cgi/wiki?GlobalVariablesAreBad ]]. I could go on and on about that over here, but I don't want to bore you. Global variables tend to make things more difficult in the long run.
+
+Fortunately, all the global variables we have are inside @map-functions.lua@. They can be easily transformed into global-local variables.
+
+h1. Global-local variables
+
+It's possible to declare variables so they are globally available from inside a file, but completely invisible to the files outside it.
+
+I call those variables _global-local_ variables, since they are available through all the file in which they are defined, but they are completely invisible to the other files. They behave like global variables inside the file, but like local variables outside.
+
+They are defined using the @local@ keyword, but on the "root" of the file, outside all the functions, loops or scopes.
+
+
+```lua
+-- my-file.lua
+local interesting
+
+function setInteresting()
+  interesting = 1
+end
+
+function printInteresting()
+  love.graphics.print(interesting, 100, 100)
+end
+```
+
+Now imagine that @main.lua@ requires @my-file.lua@:
+
+```lua
+require 'my-file'
+
+function love.load()
+  setInteresting()
+end
+
+function love.draw()
+  printInteresting()
+end
+```
+
+@main.lua@ is able to "see" the functions @setInteresting@ and @printInteresting@, because they are global functions defined inside @my-file.lua@. However, it can't use @interesting@ directly, because it is defined as a local variable inside @my-file.lua@.
+
+The nice thing is that the functions defined inside @my-file.lua@ _can_ use @interesting@ normally.
+
+h1. Making the global variables global-local
+
+On this step, we'll simply transform all the global variables used inside @map-functions.lua@ into global-local variables. The change is actually very easy to do: we start by defining the variables as global-local, at the beginning of @map-functions.lua@, outside all the functions:
+
+```lua
+local tileW, tileH, tileset, quads, tileTable
+```
+
+Notice that we have made all the variable names lowercase, reflecting that they are not global any more. We'll have to change the name of those variables to lowercase every time they appear on @map-functions.lua@.
+
+Finally, there's some little detail that we have to take into account: since @newMap@ already has two parameters called @tileW@ and @tileH@, those must be renamed so they don't conflict with the new @tileW@ and @tileH@ variables:
+
+```lua
+function newMap(tileWidth, tileHeight, tilesetPath, tileString, quadInfo)
+  
+  tileW = tileWidth
+  tileH = tileHeight
+  ...
+``` 
+
+h1. Conclusion
+
+This ends up the tiles part of this tutorial. On the next part, we'll deal with entities.
+
+
+
+
