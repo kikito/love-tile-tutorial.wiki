@@ -89,3 +89,29 @@ function love.draw()
 end
 ```
 Note that we use two variables here, called @i@ and @j@, one for each nesting level.
+
+h2. The generic for
+
+Besides the numeric loop, there's also a kind of loop called the _generic loop_.
+
+A generic loop is a loop that uses a function to iterate. Such functions return two values - a "key" and a "value".
+
+Generic loops can be nested just like numeric loops. A numeric loop can contain one or more generic loops, and viceversa.
+
+@ipairs@ is the looping function that iterates over tables in a numeric fashion.
+
+For example, the nested loops depicted above could be re-written as a couple generic loops using @ipairs@ like this:
+
+```lua
+function love.draw()
+  for i,subtable in ipairs(MyGlobalTable) do
+    for j,elem in ipairs(subtable) do
+      love.graphics.draw(elem, 100 * i, 50 * j)
+    end
+  end
+end
+```
+
+Both loops are equivalent in functionality. Generic loops with @ipairs@ tend to be easier to write and read than their numerical equivalents, but they are also a bit less efficient. If speed isn't an issue, I always recommend priming legibility over speed. Use @ipairs@ instead of numeric for whenever you can.
+
+@ipairs@ will not iterate over the values that aren't indexed with a number, and will stop on the first nil it finds. If you need to iterate over a table with non-numerical values, or with nil values in some cells, use @pairs@ instead of @ipairs@.

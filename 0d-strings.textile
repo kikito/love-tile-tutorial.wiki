@@ -28,3 +28,17 @@ The apostrophized equivalent of that string must use escape sequences:
 ```lua
 local multiLine = 'This is\na\nsingle-line\nstring\nwith\escape\sequences\nfor\nnewlines'
 ```
+
+h2. Pattern matching
+
+This is one of the most obscure aspects of Lua for newcommers.
+
+Lua has a way to "compare" strings between them. It can ask a string questions like 'Do you have this other string inside you?' or 'Give me an iterator function to go over all your words'.
+
+This kind of operations is called _pattern matching_ . Lua's pattern matching capabilities are fairly extense. A list can be found [[on the lua-users tutorial | http://lua-users.org/wiki/PatternsTutorial]].
+
+On this tutorial we'll use two patterns only.
+
+The first pattern is @"[^\n]+"@. It matches all the characters on a string until a newline character is found. This can be used in conjunction with the [[string.gmatch | http://lua-users.org/wiki/StringLibraryTutorial]] function to iterate over all the lines contained inside a string, using a generic loop.
+
+The second pattern is @"."@. It matches any character on a string, and when used with @string.gmatch@ it iterates over each character on the string.
