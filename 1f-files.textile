@@ -132,7 +132,7 @@ h1. newMap
 
 The @newMap@ function is a line-by-line copy of the previous @loadMap@ function: it accepts some parameters and builds some global variables with them. It is defined inside @map-functions.lua@ now:
 
-´´´lua
+```lua
 function newMap(tileW, tileH, tilesetPath, tileString, quadInfo)
   
   TileW = tileW
@@ -166,7 +166,7 @@ function newMap(tileW, tileH, tilesetPath, tileString, quadInfo)
   end
 
 end
-´´´
+```
 
 h1. loadMap
 
