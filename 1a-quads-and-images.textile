@@ -1,3 +1,5 @@
+| [[ &laquo; Index | home ]] |     [[ sourcecode for this tutorial | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/a-quads-and-images ]]     | [[ 1b Tables and loops &raquo; | 1b-tables-and-loops ]] |
+
 On this tutorial step we'll learn two basic concepts for tile-based games: Quads and Images.
 
 h3. Prerequisites
