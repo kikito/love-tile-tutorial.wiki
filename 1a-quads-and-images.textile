@@ -1,4 +1,4 @@
-| [[ &laquo; Index | home ]] |     [[ sourcecode for this tutorial | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/a-quads-and-images ]]     | [[ 1b Tables and loops &raquo; | 1b-tables-and-loops ]] |
+[[ index | home ]] | [[ source | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/a-quads-and-images ]] | [[ 1b Tables and loops &raquo; | 1b-tables-and-loops ]]
 
 On this tutorial step we'll learn two basic concepts for tile-based games: Quads and Images.
 
@@ -149,3 +149,5 @@ h1. Exercises
 # Make a cross replacing 4 GrassQuads by BoxQuads
 # Create a new Quad called Flowers, pointing to the tile with flowers inside countryside.png . Replace 1 of the grass quads on love.draw with a flower quad.
 # Create a new Quad called BoxTop, pointing to the remaining tile. Put some BoxTops just above one or two Boxes.
+
+[[ index | home ]] | [[ source | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/a-quads-and-images ]] | [[ 1b Tables and loops &raquo; | 1b-tables-and-loops ]]
