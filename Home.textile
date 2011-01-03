@@ -1,4 +1,3 @@
-
 Welcome!
 
 The objective of this tutorial is teaching you how to use "LÖVE":http://love2d.org to create a tile-based level with a moving character, collisions and scrolling.
@@ -19,6 +18,7 @@ c) [[More tables | 1c-more-tables]]
 d) [[Strings | 1d-strings]]
 e) [[Functions | 1e-functions]]
 f) [[Files | 1f-files]]
+g) [[Global Variables | 1g-global-variables]]
 
 h3. 2. Entities
 
