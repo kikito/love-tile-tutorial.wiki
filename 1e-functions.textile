@@ -54,7 +54,7 @@ h1. Parameters
 The other important thing we will now on this step is adding parameters.
 
 
-Let's start solving the single-mapness problem by giving a look at the @loadMap@ function (which now shold be located inside @map-functions.lua@).
+Let's start by giving a look at the @loadMap@ function (which now shold be located inside @map-functions.lua@).
 
 I've rearranged the lines a bit and I've added a "separator comment" in the middle of it:
 
