@@ -14,7 +14,7 @@ For games, I recommend using the .png format, since it is:
 * loss-less, meaning that all your pixels will be respected, as opposed to jpg, for example.
 * allows for different levels of transparency, as opposed to gif, which only allows "totally transparent" and "totally opaque".
 
-On this tutorial we'll use a very small tileset containing only 4 tiles. This tileset is called countryside.png:
+On this tutorial we'll use a very small image called countryside.png:
 
 [[images/countryside.png|align=center|width=128px|height=128px]]
 
