@@ -68,7 +68,7 @@ We are using the shortcut notation there. That code is equivalent to this one:
 
 Now we can reference the grass quad as @Quad[1]@, and the flowers quad as @Quad[3]@.
 
-h1. The @TileTable@ table
+h1. The TileTable table
 
 We'll now proceed to create a table that stores, in rows and columns, what quad do we want to store on each tile in our map.
 
@@ -79,11 +79,10 @@ Let's say that we wanted to represent what we had on the previous step:
 Now we can do that using a table with subtables, like so:
 
 ```lua
--- 3 boxes arranged on a diagonal line:
 TileTable = {
-  { 1,1,2 },
+  { 1,1,1 },
   { 1,2,1 },
-  { 2,1,1 }  -- notice that the last comma isn't needed here
+  { 1,1,1 }  -- notice that the last comma isn't needed here
 }
 ```
 
@@ -107,9 +106,10 @@ function love.draw()
 end
 ```
 
-In order to understand those two loops, we're going to imagine that @TileTable@ is defined as above:
+In order to understand those two loops, we're going to imagine that @TileTable@ is defined like this:
 
 ```lua
+-- 3 boxes arranged on a diagonal line:
 TileTable = {
   { 1,1,2 },
   { 1,2,1 },
