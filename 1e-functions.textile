@@ -4,7 +4,7 @@ On this tutorial we'll use functions to organize our code a bit more.
 
 The complete source code of this step can be found here:
 
-* https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/e-functions
+* [[ Source code for Functions | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/e-functions ]]
 
 h2. The problem
 

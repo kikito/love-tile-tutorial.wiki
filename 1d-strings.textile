@@ -5,7 +5,7 @@ On this step we'll build the @TileTable@ variable by parsing a string.
 
 The complete source code of this step can be found here:
 
-* https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/d-strings
+* [[ Source code for Strings | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/d-strings ]]
 
 h2. Prerequisites
 

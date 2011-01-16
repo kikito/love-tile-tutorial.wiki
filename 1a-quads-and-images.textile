@@ -4,7 +4,7 @@ On this tutorial step we'll learn two basic concepts for tile-based games: Quads
 
 The complete source code of this step can be found here:
 
-* https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/a-quads-and-images
+* [[ Source code for Quands and Images | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/a-quads-and-images ]]
 
 h3. Prerequisites
 

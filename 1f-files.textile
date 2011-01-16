@@ -4,7 +4,7 @@ On this step we'll split the code we have into several parts.
 
 The complete source code of this step can be found here:
 
-* https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/f-files
+* [[ Source code for Files | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/f-files ]]
 
 h1. The problems
 

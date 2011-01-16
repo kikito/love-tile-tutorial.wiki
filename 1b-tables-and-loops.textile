@@ -4,7 +4,7 @@ On this tutorial we'll start using tables and loops for streamlining our code an
 
 The complete source code of this step can be found here:
 
-* https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/b-tables-and-loops
+* [[ Source code for Tables and Loops | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/b-tables-and-loops ]]
 
 h3. Prerequisites
 

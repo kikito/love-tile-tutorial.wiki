@@ -4,7 +4,7 @@ On this last step we'll remove some global variables.
 
 The complete source code of this step can be found here:
 
-* https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/g-global-variables
+* [[ Source code for Global Variables | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/g-global-variables ]]
 
 
 h1. Global variables are bad

@@ -4,7 +4,7 @@ On this tutorial we'll remove repetition from the Quad specification.
 
 The complete source code of this step can be found here:
 
-* https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/c-more-tables
+* [[ Source code for More Tables | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/c-more-tables ]]
 
 h2. Prerequisites
 
