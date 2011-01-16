@@ -1,4 +1,10 @@
-[[ &laquo; 1a Quads and Images | 1a-quads-and-images ]] | [[ index | home ]] | [[ source | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/b-tables-and-loops ]] | [[ 1c More Tables &raquo; | 1c-more-tables ]]
+[[ &laquo; 1a Quads and Images | 1a-quads-and-images ]] | [[ index | home ]] | [[ 1c More Tables &raquo; | 1c-more-tables ]]
+
+On this tutorial we'll start using tables and loops for streamlining our code and automate repetitive tasks.
+
+The complete source code of this step can be found here:
+
+* https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/b-tables-and-loops
 
 h3. Prerequisites
 
@@ -226,4 +232,4 @@ h1. Exercises
 
 # Experiment changing the numbers of @TileTable@, and getting new  figures.
 
-[[ &laquo; 1a Quads and Images | 1a-quads-and-images ]] | [[ index | home ]] | [[ source | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/b-tables-and-loops ]] | [[ 1c More Tables &raquo; | 1c-more-tables ]]
+[[ &laquo; 1a Quads and Images | 1a-quads-and-images ]] | [[ index | home ]] | [[ 1c More Tables &raquo; | 1c-more-tables ]]

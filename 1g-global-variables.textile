@@ -1,6 +1,11 @@
-[[ &laquo; 1f Files | 1f-files ]] | [[ index | home ]] | [[ source | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/g-global-variables ]]
+[[ &laquo; 1f Files | 1f-files ]] | [[ index | home ]]
 
 On this last step we'll remove some global variables.
+
+The complete source code of this step can be found here:
+
+* https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/g-global-variables
+
 
 h1. Global variables are bad
 
@@ -74,7 +79,7 @@ h1. Conclusion
 
 This ends up the tiles part of this tutorial. On the next part, we'll deal with entities.
 
-[[ &laquo; 1f Files | 1f-files ]] | [[ index | home ]] | [[ source | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/g-global-variables ]]
+[[ &laquo; 1f Files | 1f-files ]] | [[ index | home ]]
 
 
 

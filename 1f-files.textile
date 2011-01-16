@@ -1,6 +1,10 @@
-[[ &laquo; 1e Functions | 1e-functions ]] | [[ index | home ]] | [[ source | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/f-files ]] | [[ 1g Global Variables &raquo; | 1g-global-variables ]]
+[[ &laquo; 1e Functions | 1e-functions ]] | [[ index | home ]] | [[ 1g Global Variables &raquo; | 1g-global-variables ]]
 
 On this step we'll split the code we have into several parts.
+
+The complete source code of this step can be found here:
+
+* https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/f-files
 
 h1. The problems
 
@@ -203,5 +207,5 @@ h1. Exercises
 # Experiment by modifying the layout of Chez Peter - move chairs around, remove one table, etc.
 # Create your own map! You can use the tilesets on this step (lab.png or resto.png), the one used on previous steps (countryside.png) or a new one created by you.
 
-[[ &laquo; 1e Functions | 1e-functions ]] | [[ index | home ]] | [[ source | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/f-files ]] | [[ 1g Global Variables &raquo; | 1g-global-variables ]]
+[[ &laquo; 1e Functions | 1e-functions ]] | [[ index | home ]] | [[ 1g Global Variables &raquo; | 1g-global-variables ]]
 

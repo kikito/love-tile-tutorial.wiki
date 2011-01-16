@@ -1,7 +1,11 @@
-[[ &laquo; 1c More Tables | 1c-more-tables ]] | [[ index | home ]] | [[ source | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/d-strings ]] | [[ 1e Functions &raquo; | 1e-functions ]]
+[[ &laquo; 1c More Tables | 1c-more-tables ]] | [[ index | home ]] | [[ 1e Functions &raquo; | 1e-functions ]]
 
 
 On this step we'll build the @TileTable@ variable by parsing a string.
+
+The complete source code of this step can be found here:
+
+* https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/d-strings
 
 h2. Prerequisites
 
@@ -56,13 +60,10 @@ The @Quad@ calculation has to be modified to take into account the new @quadInfo
 ```lua
   Quads = {}
   for _,info in ipairs(quadInfo) do
-    -- info[1] = the character, info[2] = x, info[3] = y
-    Quads[info[1]] = love.graphics.newQuad(info[2], info[3], Map.tileW,  Map.tileH, tilesetW, tilesetH)
+    -- info[1] = character, info[2]= x, info[3] = y
+    Quads[info[1]] = love.graphics.newQuad(info[2], info[3], TileW, TileH, tilesetW, tilesetH)
   end
 ```
-
-
-
 
 h1. The tileString string
 
@@ -165,17 +166,17 @@ Once @tileString@ is defined as mentioned above, the following code can generate
   
   local width = #(tileString:match("[^\n]+"))
   
-  for x = 1,width do TileTable[x] = {} end
+  for x = 1,width,1 do TileTable[x] = {} end
 
-  local x,y = 1,1
+  local rowIndex,columnIndex = 1,1
   for row in tileString:gmatch("[^\n]+") do
-    assert(#row == width, 'Map is not aligned: width of row ' .. tostring(y) .. ' should be ' .. tostring(width) .. ', but it is ' .. tostring(#row))
-    x = 1
+    assert(#row == width, 'Map is not aligned: width of row ' .. tostring(rowIndex) .. ' should be ' .. tostring(width) .. ', but it is ' .. tostring(#row))
+    columnIndex = 1
     for character in row:gmatch(".") do
-      TileTable[x][y] = character
-      x = x + 1
+      TileTable[columnIndex][rowIndex] = character
+      columnIndex = columnIndex + 1
     end
-    y=y+1
+    rowIndex=rowIndex+1
   end
 ```
 
@@ -219,11 +220,11 @@ Since we are creating the columns first, we are making sure that our @TileTable@
 h2. Parsing rows
 
 ```lua
-  local x,y = 1,1
+  local rowIndex,columnIndex = 1,1
   for row in tileString:gmatch("[^\n]+") do
 ```
 
-The first line there initializes two local variables called @x@ and @y@ to @1@.
+The first line there initializes two local variables called @rowIndex@ and @columnIndex@ to @1@.
 
 The second line starts a _generic loop_ that uses @string.gmatch@ as its _iterator function_ (if you don't understand those concepts, please review the the [[loops tutorial|0d-loops]]).
 
@@ -232,7 +233,7 @@ On each iteration, @string.gmatch(pattern)@ returns the substrings matched by @p
 h2. Width invariant
 
 ```lua
-    assert(#row == width, 'Map is not aligned: width of row ' .. tostring(y) .. ' should be ' .. tostring(width) .. ', but it is ' .. tostring(#row))
+    assert(#row == width, 'Map is not aligned: width of row ' .. tostring(rowIndex) .. ' should be ' .. tostring(width) .. ', but it is ' .. tostring(#row))
 ```
 
 That line checks that your map is properly "aligned". That means that all rows have the same width as the first one. If that is not the case, the game will throw an error.
@@ -240,15 +241,15 @@ That line checks that your map is properly "aligned". That means that all rows h
 h2. Parsing cells
 
 ```lua
-    x = 1
+    columnIndex = 1
     for character in row:gmatch(".") do
 ```
 
-Resetting @x@ to 1 on the first line, and starting a nested generic loop, but this time iterating over the characters of @row@ (the @"."@ pattern means "any char"). Inside the body of this second loop, we'll iteratively have all the characters that @row@ contains, in order.
+Resetting @columnIndex@ to 1 on the first line, and starting a nested generic loop, but this time iterating over the characters of @row@ (the @"."@ pattern means "any char"). Inside the body of this second loop, we'll iteratively have all the characters that @row@ contains, in order.
 
 ```lua
-      TileTable[x][y] = character
-      x = x + 1
+      TileTable[columnIndex][rowIndex] = character
+      columnIndex = columnIndex + 1
 ```
 
 Once we have a character (in the variable called @character@) and @x@ and @y@ coordinates, we can set them up in @TileTable@.
@@ -259,7 +260,7 @@ h2. Ending the loops
 
 ```lua
     end
-    y=y+1
+    rowIndex=rowIndex+1
   end
 ```
 The first @end@ closes the loop parsing the cells in a row, while the second closes the external loop, the one that parsing the rows on the map. In between, it is necessary to manually increase the value of @y@, for the same reason that it was needed for @x@.
@@ -300,5 +301,5 @@ h1. Exercises
 # Experiment changing the tiles on @TileString@
 # Change the grass character from a space (' ') to a dot ('.'). Change the @Quads@ & @TileString@ variables accordingly.
 
-[[ &laquo; 1c More Tables | 1c-more-tables ]] | [[ index | home ]] | [[ source | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/d-strings ]] | [[ 1e Functions &raquo; | 1e-functions ]]
+[[ &laquo; 1c More Tables | 1c-more-tables ]] | [[ index | home ]] | [[ 1e Functions &raquo; | 1e-functions ]]
 

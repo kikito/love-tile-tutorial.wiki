@@ -1,6 +1,10 @@
-[[ &laquo; 1b Tables and Loops | 1b-tables-and-loops ]] | [[ index | home ]] | [[ source | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/c-more-tables ]] | [[ 1d Strings &raquo; | 1d-strings ]]
+[[ &laquo; 1b Tables and Loops | 1b-tables-and-loops ]] | [[ index | home ]] | [[ 1d Strings &raquo; | 1d-strings ]]
 
 On this tutorial we'll remove repetition from the Quad specification.
+
+The complete source code of this step can be found here:
+
+* https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/c-more-tables
 
 h2. Prerequisites
 
@@ -113,7 +117,7 @@ h2. Exercises
 
 # Edit countryside.png and make it 128x64 pixels, so 4 new quads fit on the right side. Draw something on those quads - anything, it can be just letters. Then add the information of your 4 new tiles to @quadInfo@, so that your new tiles become numbers 5,6,7 & 8. Modify some numbers in @TileTable@ so they point to your newly created tiles.
 
-[[ &laquo; 1b Tables and Loops | 1b-tables-and-loops ]] | [[ index | home ]] | [[ source | https://github.com/kikito/love-tile-tutorial/tree/master/1-tiles/c-more-tables ]] | [[ 1d Strings &raquo; | 1d-strings ]]
+[[ &laquo; 1b Tables and Loops | 1b-tables-and-loops ]] | [[ index | home ]] | [[ 1d Strings &raquo; | 1d-strings ]]
 
 
 
