@@ -75,6 +75,7 @@ function newMap(tileWidth, tileHeight, tilesetPath, tileString, quadInfo)
   ...
 end
 ```
+
 h1. Conclusion
 
 This ends up the tiles part of this tutorial. On the next part, we'll deal with entities.
