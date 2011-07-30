@@ -1,4 +1,4 @@
-[[ &laquo; 0b Tables | 0b-tables ]] | [[ index | home ]] | [[ 0d Strings &raquo; | 0c-strings ]]
+[[ &laquo; 0b Tables | 0b-tables ]] | [[ index | home ]] | [[ 0d Strings &raquo; | 0d-strings ]]
 
 h2. The numeric @for@
 
@@ -118,4 +118,4 @@ Both loops are equivalent in functionality. Generic loops with @ipairs@ tend to 
 
 @ipairs@ will not iterate over the values that aren't indexed with a number, and will stop on the first nil it finds. If you need to iterate over a table with non-numerical values, or with nil values in some cells, use @pairs@ instead of @ipairs@.
 
-[[ &laquo; 0b Tables | 0b-tables ]] | [[ index | home ]] | [[ 0d Strings &raquo; | 0c-strings ]]
+[[ &laquo; 0b Tables | 0b-tables ]] | [[ index | home ]] | [[ 0d Strings &raquo; | 0d-strings ]]
