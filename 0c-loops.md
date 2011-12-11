@@ -6,12 +6,12 @@ Let's say you have a 1-dimensional table (that means a table without subtables) 
 
 ```lua
 function love.draw()
-  love.graphics.draw(Messages[1], 100, 50)
-  love.graphics.draw(Messages[2], 100, 100)
-  love.graphics.draw(Messages[3], 100, 150)
-  love.graphics.draw(Messages[4], 100, 250)
-  love.graphics.draw(Messages[5], 100, 300)
-  love.graphics.draw(Messages[6], 100, 350)
+  love.graphics.print(Messages[1], 100, 50)
+  love.graphics.print(Messages[2], 100, 100)
+  love.graphics.print(Messages[3], 100, 150)
+  love.graphics.print(Messages[4], 100, 250)
+  love.graphics.print(Messages[5], 100, 300)
+  love.graphics.print(Messages[6], 100, 350)
 end
 ```
 
@@ -20,7 +20,7 @@ But that code isn't very DRY. In order to take repetition out of it, we can use 
 ```lua
 function love.draw()
   for i=1,6 do
-    love.graphics.draw(Messages[i], 100, 50 * i)
+    love.graphics.print(Messages[i], 100, 50 * i)
   end
 end
 ```
@@ -34,7 +34,7 @@ What that line is doing is creating a local variable called @i@. The first numbe
 
 
 ```lua
-    love.graphics.draw(Messages[i], 100, 50 * i)
+    love.graphics.print(Messages[i], 100, 50 * i)
 end
 ```
 
@@ -60,7 +60,7 @@ So you just have use the @#@ operator on the previous loop:
 ```lua
 function love.draw()
   for i=1,#Messages do
-    love.graphics.draw(Messages[i], 100, 50 * i)
+    love.graphics.print(Messages[i], 100, 50 * i)
   end
 end
 ```
@@ -85,7 +85,7 @@ function love.draw()
   for i=1,#MyGlobalTable do
     local subtable = MyGlobalTable[i]
     for j=1,#subtable do   -- nested loop!
-      love.graphics.draw(subtable[j], 100 * i, 50 * j)
+      love.graphics.print(subtable[j], 100 * i, 50 * j)
     end
   end
 end
@@ -108,7 +108,7 @@ For example, the nested loops depicted above could be re-written as a couple gen
 function love.draw()
   for i,subtable in ipairs(MyGlobalTable) do
     for j,elem in ipairs(subtable) do
-      love.graphics.draw(elem, 100 * i, 50 * j)
+      love.graphics.print(elem, 100 * i, 50 * j)
     end
   end
 end
