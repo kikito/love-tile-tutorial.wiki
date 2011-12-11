@@ -92,7 +92,7 @@ end
 ```
 Note that we use two variables here, called @i@ and @j@, one for each nesting level.
 
-h2. The generic for
+h2. The generic @for@
 
 Besides the numeric loop, there's also a kind of loop called the _generic loop_.
 
