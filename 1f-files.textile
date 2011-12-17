@@ -93,7 +93,7 @@ end
 
 Changing so it loads core dump would be as simple as modifying the line that says @loadMap('maps/chez-peter.lua')@ with @loadMap('maps/core-dump.lua')@ .
 
-@chez-peter.lua@ is a lua method that simply invokes @newMap@ with the correct parameters:
+@chez-peter.lua@ is a lua file that simply invokes @newMap@ with the correct parameters:
 
 ```lua
 -- file: /maps/chez-peter.lua
