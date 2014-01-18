@@ -93,7 +93,7 @@ You may have noticed that @secret@'s string is delimited by apostrophes (') inst
 
 @secret@ is also a _local_ variable. This means that it is only 'available' inside @love.load@. Once the function ends, the variable will be discarded, as opposed to @Message@, which will be conserved.
 
-In our code, global variables will have lowercase names (@secret@) while global variables will be uppercase (@Message@).
+In our code, local variables will have lowercase names (@secret@) while global variables will be uppercase (@Message@).
 
 h3. Comments
 
