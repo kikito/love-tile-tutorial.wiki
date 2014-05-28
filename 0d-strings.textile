@@ -14,7 +14,7 @@ You might have forgotten about the third string limiter: the double-bracket.
 local doubleBracketized = [[This string is limited by doublebrackets]]
 ```
 
-Strings created using double brackets have a couple interesting properties. The first one is that they are don't transform [[escape sequences|http://en.wikibooks.org/wiki/Lua_Programming/How_to_Lua/escape_sequence]].
+Strings created using double brackets have a couple interesting properties. The first one is that they don't transform [[escape sequences|http://en.wikibooks.org/wiki/Lua_Programming/How_to_Lua/escape_sequence]].
 
 But we are interested in their second important property: they can span across several lines of code. Like so:
 ```lua
