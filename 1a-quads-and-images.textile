@@ -119,9 +119,9 @@ In order to create a quad, you need 6 parameters:
 
 h1. Drawing
 
-After loading the quads, we can draw them using [[love.graphics.drawq | http://love2d.org/wiki/love.graphics.drawq]].
+After loading the quads, we can draw them using [[love.graphics.draw | http://love2d.org/wiki/love.graphics.draw]].
 
-love.graphics.drawq takes 4 parameters:
+love.graphics.draw takes several [[parameters | http://love2d.org/wiki/love.graphics.draw]], but we'll only be entering 4:
 * The first one is the tileset
 * The second one is the quad that points to the tile you want to draw from that quad
 * The last two are the x,y coordinates on the screen where you want to draw the tile
@@ -130,15 +130,15 @@ With this in mind, this code will draw a box on the center of the screen, surrou
 
 ```lua
 function love.draw()
-  love.graphics.drawq(Tileset, GrassQuad, 368, 268)
-  love.graphics.drawq(Tileset, GrassQuad, 400, 268)
-  love.graphics.drawq(Tileset, GrassQuad, 432, 268)
-  love.graphics.drawq(Tileset, GrassQuad, 368, 300)
-  love.graphics.drawq(Tileset, BoxQuad  , 400, 300)
-  love.graphics.drawq(Tileset, GrassQuad, 432, 300)
-  love.graphics.drawq(Tileset, GrassQuad, 368, 332)
-  love.graphics.drawq(Tileset, GrassQuad, 400, 332)
-  love.graphics.drawq(Tileset, GrassQuad, 432, 332)
+  love.graphics.draw(Tileset, GrassQuad, 368, 268)
+  love.graphics.draw(Tileset, GrassQuad, 400, 268)
+  love.graphics.draw(Tileset, GrassQuad, 432, 268)
+  love.graphics.draw(Tileset, GrassQuad, 368, 300)
+  love.graphics.draw(Tileset, BoxQuad  , 400, 300)
+  love.graphics.draw(Tileset, GrassQuad, 432, 300)
+  love.graphics.draw(Tileset, GrassQuad, 368, 332)
+  love.graphics.draw(Tileset, GrassQuad, 400, 332)
+  love.graphics.draw(Tileset, GrassQuad, 432, 332)
 end
 ```
 
