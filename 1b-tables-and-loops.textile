@@ -17,15 +17,15 @@ h1. Copy-paste code vs dry code
 On step 1a we ended up with a code that looked like this:
 ```lua
 function love.draw()
-  love.graphics.drawq(Tileset, GrassQuad, 368, 268)
-  love.graphics.drawq(Tileset, GrassQuad, 400, 268)
-  love.graphics.drawq(Tileset, GrassQuad, 432, 268)
-  love.graphics.drawq(Tileset, GrassQuad, 368, 300)
-  love.graphics.drawq(Tileset, BoxQuad  , 400, 300)
-  love.graphics.drawq(Tileset, GrassQuad, 432, 300)
-  love.graphics.drawq(Tileset, GrassQuad, 368, 332)
-  love.graphics.drawq(Tileset, GrassQuad, 400, 332)
-  love.graphics.drawq(Tileset, GrassQuad, 432, 332)
+  love.graphics.draw(Tileset, GrassQuad, 368, 268)
+  love.graphics.draw(Tileset, GrassQuad, 400, 268)
+  love.graphics.draw(Tileset, GrassQuad, 432, 268)
+  love.graphics.draw(Tileset, GrassQuad, 368, 300)
+  love.graphics.draw(Tileset, BoxQuad  , 400, 300)
+  love.graphics.draw(Tileset, GrassQuad, 432, 300)
+  love.graphics.draw(Tileset, GrassQuad, 368, 332)
+  love.graphics.draw(Tileset, GrassQuad, 400, 332)
+  love.graphics.draw(Tileset, GrassQuad, 432, 332)
 end
 ```
 
@@ -96,6 +96,21 @@ We now need a way to draw it on the screen. And for that, we need loops.
 
 h2. Drawing the table
 
+First off, we need to make some local variables available in @love.draw@ for calculation. So we take:
+
+```lua
+-- Inside love.load:
+local tileW, tileH = 16, 16
+```
+
+and make it global like so:
+
+```lua
+TileW, TileH = 16, 16
+```
+
+Note how we capitalized the variable names to indicate they can be accessed globally now.
+
 Now we know all we need. @TileTable@ is a table of tables, so in order to draw it properly we'll need a nested loop.
 
 Here it is:
@@ -106,7 +121,7 @@ function love.draw()
     local row = TileTable[rowIndex]
     for columnIndex=1, #row do
       local number = row[columnIndex]
-      love.graphics.drawq(Tileset, Quads[number], (columnIndex-1)*TileW, (rowIndex-1)*TileH)
+      love.graphics.draw(Tileset, Quads[number], (columnIndex-1)*TileW, (rowIndex-1)*TileH)
     end
   end
 end
