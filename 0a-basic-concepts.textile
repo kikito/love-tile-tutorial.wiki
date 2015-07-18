@@ -89,7 +89,7 @@ h3. Local variables
 
 This line is also part of @love.load@'s body. It's creating a variable called @secret@ and assigning it the string @'This is a local string'@.
 
-You may have noticed that @secret@'s string is delimited by apostrophes (') instead of quotes ("). In Lua, you can use both to delimit strings (but if you start a string with an apostrophe, it must end with an apostrophe, and viceversa).
+You may have noticed that "secret"'s string is delimited by apostrophes (') instead of quotes ("). In Lua, you can use both to delimit strings (but if you start a string with an apostrophe, it must end with an apostrophe, and viceversa).
 
 @secret@ is also a _local_ variable. This means that it is only 'available' inside @love.load@. Once the function ends, the variable will be discarded, as opposed to @Message@, which will be conserved.
 
