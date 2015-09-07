@@ -100,13 +100,13 @@ First off, we need to make some local variables available in @love.draw@ for cal
 
 ```lua
 -- Inside love.load:
-local tileW, tileH = 16, 16
+local tileW, tileH = 32, 32
 ```
 
 and make it global like so:
 
 ```lua
-TileW, TileH = 16, 16
+TileW, TileH = 32, 32
 ```
 
 Note how we capitalized the variable names to indicate they can be accessed globally now.
