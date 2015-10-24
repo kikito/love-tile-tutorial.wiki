@@ -136,7 +136,7 @@ It would make sense to transform some of the global variables defined in @loadMa
 function loadMap(tileW, tileH, tileSetPath, quadInfo, tileString)
   TileW = tileW
   TileH = tileH
-  Tileset = love.graphics.newImage(tilesetPath)
+  Tileset = love.graphics.newImage(tileSetPath)
   
   local tilesetW, tilesetH = Tileset:getWidth(), Tileset:getHeight()
   
@@ -179,7 +179,7 @@ function love.load()
     { '*',  0, 32 }  -- flowers
   }
 
-  loadMap(32,32,'countryside.png',tileString,quadInfo)
+  loadMap(32,32,'countryside.png',quadInfo,tileString)
 end
 ```
 
