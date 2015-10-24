@@ -197,7 +197,7 @@ With @number@ we have something that tells us "grass", "grass", "box", etc.
 The only thing missing is the "here" of "grass goes here". We encode that "here" in two variables, called @x@ and @y@. Their calculation is very simple. For @x@, we use @rowIndex@ and the tile width; for @y@, @columnIndex@ and the tile height.
 
 ```lua
-      love.graphics.drawq(Tileset, Quads[number], x, y)
+      love.graphics.draw(Tileset, Quads[number], x, y)
 ```
 
 Finally, that last line obtains the quad referenced by @number@, and draws it on the coordinates calculated on @x@ and @y@.
