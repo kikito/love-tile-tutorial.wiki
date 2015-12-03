@@ -166,7 +166,7 @@ Once @tileString@ is defined as mentioned above, the following code can generate
   
   local width = #(tileString:match("[^\n]+"))
   
-  for x = 1,width,1 do TileTable[x] = {} end
+  for x = 1,width do TileTable[x] = {} end  
 
   local rowIndex,columnIndex = 1,1
   for row in tileString:gmatch("[^\n]+") do
