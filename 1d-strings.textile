@@ -226,7 +226,7 @@ h2. Parsing rows
 
 The first line there initializes two local variables called @rowIndex@ and @columnIndex@ to @1@.
 
-The second line starts a _generic loop_ that uses @string.gmatch@ as its _iterator function_ (if you don't understand those concepts, please review the the [[loops tutorial|0d-loops]]).
+The second line starts a _generic loop_ that uses @string.gmatch@ as its _iterator function_ (if you don't understand those concepts, please review the [[loops tutorial|0d-loops]]).
 
 On each iteration, @string.gmatch(pattern)@ returns the substrings matched by @pattern@. The pattern we are using(@"[^\n]+"@) is the same as before - it returns all the characters between each 2 newline characters. The visible effect is that on each iteration, the variable @row@ contains one line of @tileString@, starting on the first line.
 
