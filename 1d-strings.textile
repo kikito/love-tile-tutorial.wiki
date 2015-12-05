@@ -174,6 +174,7 @@ Once @tileString@ is defined as mentioned above, the following code can generate
     columnIndex = 1
     for character in row:gmatch(".") do
       TileTable[columnIndex][rowIndex] = character
+      --TileTable[rowIndex][columnIndex] = character
       columnIndex = columnIndex + 1
     end
     rowIndex=rowIndex+1
