@@ -166,7 +166,7 @@ Once @tileString@ is defined as mentioned above, the following code can generate
   
   local width = #(tileString:match("[^\n]+"))
   
-  for x = 1,width do TileTable[x] = {} end  
+  for x = 1,width,1 do TileTable[x] = {} end  
 
   local rowIndex,columnIndex = 1,1
   for row in tileString:gmatch("[^\n]+") do
@@ -210,7 +210,7 @@ So, after that line, we know how wide our map is going to be.
 h2. Creating the columns
 
 ```lua
-  for x = 1,width do TileTable[x] = {} end
+  for x = 1,width,1 do TileTable[x] = {} end
 ```
 
 That line is initializing @TileTable@ with a number of empty tables that depends on the value of @width@. For example, if @width@=3, then TileTable will have 3 empty tables inside: @{ {}, {}, {} }@
