@@ -16,7 +16,7 @@ In order to do that, we can use Lua's @require@ function:
 
 ```lua
 -- main.lua
-require 'map-functions.lua'
+require 'map-functions'
 
 function love.load()
 
