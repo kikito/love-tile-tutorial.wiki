@@ -117,10 +117,10 @@ Here it is:
 
 ```lua
 function love.draw()
-  for columnIndex=1, #TileTable do
-    local column = TileTable[columnIndex]
-    for rowIndex=1, #column do
-      local number = row[rowIndex]
+  for rowIndex=1, #TileTable do
+    local row = TileTable[rowIndex]
+    for columnIndex=1, #row do
+      local number = row[columnIndex]
       love.graphics.draw(Tileset, Quads[number], (columnIndex-1)*TileW, (rowIndex-1)*TileH)
     end
   end
