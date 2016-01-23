@@ -8,6 +8,15 @@ Most people will want to start on part 1 (Tiles). If you are not familiar with L
 
 h2. Index
 
+h3. 0. Basic stuff
+
+This part covers the basis of LÖVE and Lua. If you are new to the engine or the language, you should start here. If you already know Lua and have a solid understanding of LÖVE, you can skip to chapter 1.
+
+a) [[Basic Concepts | 0a-basic-concepts]]
+b) [[Tables | 0b-tables]]
+c) [[Loops | 0c-loops]]
+d) [[Strings | 0d-strings]]
+
 h3. 1. Tiles
 
 This first part of the tutorial concentrates on loading and drawing the tiles themselves
@@ -27,16 +36,6 @@ This part deals with objects, the player, and basic collision.
 h3. 3. Scrolling (temporary name)
 
 What this part will cover is still uncertain. It will quite probably involve scrolling.
-
-
-h3. 0. Basic stuff
-
-This part covers the basis of LÖVE and Lua. If you are new to the engine or the language, start here.
-
-a) [[Basic Concepts | 0a-basic-concepts]]
-b) [[Tables | 0b-tables]]
-c) [[Loops | 0c-loops]]
-d) [[Strings | 0d-strings]]
 
 
 h2. About the art
