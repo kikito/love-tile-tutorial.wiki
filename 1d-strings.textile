@@ -17,7 +17,7 @@ h1. The problem
 
 Using @TileTable@ instead of manually drawing each tile was certainly an improvement. But it wasn't exempt from problems. For instance:
 
-* @TileTable@ is indexed first by the y-component, and then by x (@TileTable[y][x]@). That goes against all the programming and math conventions, in wich x precedes y (@TileTable[x][y]@) 
+* @TileTable@ is indexed first by the y-component, and then by x (@TileTable[y][x]@). That goes against all the programming and math conventions, in which x precedes y (@TileTable[x][y]@) 
 * For the tile types, we want something more graphically expressive than digits. Characters sound like a good alternative.
 * We want to keep the typing to the bare minimum. Remove all the unnecessary characters - colons, commas, apostrophes, etc.
 
