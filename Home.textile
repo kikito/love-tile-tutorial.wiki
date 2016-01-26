@@ -19,7 +19,7 @@ d) [[Strings | 0d-strings]]
 
 h3. 1. Tiles
 
-This first part of the tutorial concentrates on loading and drawing the tiles themselves
+This first part of the tutorial concentrates on loading and drawing the tiles themselves.
 
 a) [[Quads and Images | 1a-quads-and-images]]
 b) [[Tables and Loops | 1b-tables-and-loops]]
