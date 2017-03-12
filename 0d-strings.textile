@@ -37,7 +37,7 @@ This is one of the most obscure aspects of Lua for newcommers.
 
 Lua has a way to "compare" strings between them. It can ask a string questions like 'Do you have this other string inside you?' or 'Give me an iterator function to go over all your words'.
 
-This kind of operations is called _pattern matching_ . Lua's pattern matching capabilities are fairly extense. A list can be found [[on the lua-users tutorial | http://lua-users.org/wiki/PatternsTutorial]].
+This kind of operations is called _pattern matching_ . Lua's pattern matching capabilities are fairly extensive. A list can be found [[on the lua-users tutorial | http://lua-users.org/wiki/PatternsTutorial]].
 
 On this tutorial we'll use two patterns only.
 
