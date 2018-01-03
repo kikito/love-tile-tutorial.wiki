@@ -33,7 +33,7 @@ local multiLine = 'This is\na\nsingle-line\nstring\nwith\escape\sequences\nfor\n
 
 h2. Pattern matching
 
-This is one of the most obscure aspects of Lua for newcommers.
+This is one of the most obscure aspects of Lua for newcomers.
 
 Lua has a way to "compare" strings between them. It can ask a string questions like 'Do you have this other string inside you?' or 'Give me an iterator function to go over all your words'.
 
