@@ -124,7 +124,7 @@ h3. @love.graphics.print@
 
 Until now you have seen _function declarations_. This line, however, is an _invocation_.
 
-@love.load@ and @love.draw@ are a special class of function because they get executed inmediately, nearly right after LÖVE reads them. But most functions don't work that way - they require to be _invoked_ in addition to being _defined_.
+@love.load@ and @love.draw@ are a special class of function because they get executed immediately, nearly right after LÖVE reads them. But most functions don't work that way - they require to be _invoked_ in addition to being _defined_.
 
 To invoke a function, you write its name followed up by an opening parenthesis, a list of parameters separated by commas, and a closing parenthesis.
 
