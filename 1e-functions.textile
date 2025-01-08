@@ -58,7 +58,11 @@ h1. Parameters
 The other important thing we will now on this step is adding parameters.
 
 
-Let's start by giving a look at the @loadMap@ function (which now shold be located inside @map-functions.lua@).
+Let's start by giving a look at the @loadMap@ function. This function should now be located inside @map-functions.lua@. You may need to add
+```lua
+require("map-functions")
+```
+at the top of your @main.lua@ file.
 
 I've rearranged the lines a bit and I've added a "separator comment" in the middle of it:
 
